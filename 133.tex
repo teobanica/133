@@ -1,0 +1,2924 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1.6pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\usepackage{tikz}
+\definecolor{sea}{RGB}{0,112,107}
+\definecolor{rust}{RGB}{177,70,23}
+\title{Identifying pair loss in a cold holmium gas}
+\author{GPT 6.3 and Banica 2.2}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how to distinguish pair loss from independent losses in a cold holmium gas. For fixed one-body and pair clocks the mean decay is a mixture of exponentials. We bound the pair contribution by comparing counts at a common delay after random removal of atoms. Using a theorem of Korec on sums of squares we find the first ambiguity of complementary microwave sweeps at spin 11, the upper hyperfine level of holmium. Resonant pulses recover all 78 pair weights. For inverse norm at most 27 we locate the shortest pulse interval to within $10^{-9}$. At the upper endpoint of this enclosure exactly 195 settings are needed. We locate the transition to 194 settings and prove that 78 suffice on a sufficiently long interval. These are proposed experiments.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+A cloud of holmium atoms is loaded into an optical trap. The light used for
+loading is switched off. When one counts the atoms left after a short time,
+quite a few have disappeared. Did they leave in pairs?
+
+This question arises from the measurements of Yip \cite[Table 3.2]{Yip}. There are
+23 magnetic sublevels in the upper hyperfine level $F=11$ of $^{165}{\rm Ho}$.
+An atom in one of these states might be considerably easier to lose than
+an atom in another state. Even without a single collision, the average loss
+rate per surviving atom could then decrease with time.
+
+Suppose that, just before starting the clock, we can remove atoms
+independently with probabilities depending on $i=|m_F|$. Write $x_i$ for
+the probability of keeping an atom. The pair contribution to the initial
+loss per original atom is a quadratic form in $x$.
+
+\begin{introthm}
+Let $Q(x)=\sum_{0\le i\le j\le F}W_{ij}x_ix_j$ and $x_i(z)=z^{F^2-i^2}$.
+The curves $Q(x(z))$ and $Q({\bf1}-x(z))$, $0<z<1$, determine $W$ exactly for
+integer spins $0\le F\le10$. At $F=11$ they have rank $77$ on $78$ weights.
+Changing the retention of class $5$ alone gives the missing measurement.
+\end{introthm}
+
+The exponent in this statement comes from driving the transition
+$F\leftrightarrow F-1$ with a linearly polarized microwave field. A sweep
+through resonance gives the power of $z$. Leaving the frequency fixed and
+varying the duration of the pulse gives a different answer to our problem.
+
+\begin{introthm}
+For $0\le i\le11$ put $w_i(s)=(1+\cos(s\sqrt{121-i^2}))/2$.
+The values of $\sum_{i\le j}W_{ij}w_i(s)w_j(s)$ at $s=k/8$, $0\le k<133$,
+determine all $78$ real coefficients. With $384$ points on the same grid,
+least squares gives Euclidean error at most $27\varepsilon$ for a root
+mean square error $\varepsilon$ in these values.
+\end{introthm}
+
+The maximum area of the 384 pulses is $383/8=47.875$. During a
+long pulse the atoms may lose coherence. How short can we make the longest
+pulse if we repeat some readings more often than others?
+
+\begin{introthm}
+Put $w_i(s)=(1+\cos(s\sqrt{121-i^2}))/2$ for $0\le i\le11$. Let $S_*$
+be the least $S$ admitting a probability measure $\nu$ on $[0,S]$ with
+\[
+ \sum_{i\le j}W_{ij}^2\le27^2\int_0^S
+       \left(\sum_{i\le j}W_{ij}w_i(s)w_j(s)\right)^2\,d\nu(s)
+\]
+for all real tables $W$. Then $37.123451432<S_*<37.123451433$.
+At $S=37.123451433$ the minimum number of distinct areas is $195$.
+At $S=37.123451455$ it is $194$. For all sufficiently large $S$ it
+is $78$, even with equal weights.
+\end{introthm}
+
+The rank bound of 78 can thus be very far from the answer for short
+pulses. To show that 195 areas are needed we force every design to
+put mass in specified disjoint intervals. In one of these intervals
+we can even force it to use 2 distinct points.
+
+The distinction between the 2 microwave experiments has an arithmetic
+explanation. In the first experiment
+we have to add squares in pairs. In the second one we have to add square
+roots. For instance $2^2+11^2=5^2+10^2$, whereas
+$\sqrt{117}+0$ and $\sqrt{96}+\sqrt{21}$ are different. The second sweep resolves any single coincidence.
+The surprise at $11$ is a dependence involving 7 such coincidences.
+
+The general rank calculation brings us to the functions satisfying
+\[
+ f(i)+f(j)=f(k)+f(l)\qquad\hbox{if}\qquad i^2+j^2=k^2+l^2.
+\]
+Korec \cite{Korec} solved this problem in 1998, including the descent to
+the 6 arguments $0,1,2,3,4,6$. His result gives exactly the part of the
+rank calculation concerning dependencies among the measurements. We use
+it to compute the ambiguity among the unknowns, give an integral basis
+for it and solve the extra measurement problem for holmium. The two
+spaces have quite different dimensions.
+
+There is a prior question. How does one even measure $Q$? Turning up the
+power of the trap changes many things at once. We propose to keep the trap
+fixed and vary the fraction of atoms retained. If the expected initial
+loss is a sum over atoms and pairs, the linear and quadratic parts separate
+by taking 2 initial slopes. This works also when a collision expels just
+one atom. Answering the question in the opening paragraph in the literal
+sense would require information on the number of atoms lost per collision.
+
+Even a comparison at a single positive time can help. Let $d_t(u)$
+be the fraction lost by time $t$ after a uniform retention $u$, divided
+by $t$, using ratios of mean counts. For fixed one-body and pair clocks
+with initial pair contribution $B$ we have, at every delay,
+\[
+ -B/4\le d_t(1)-d_t(1/4)\le B .
+\]
+Thus a difference of either sign detects pairs. The sign itself can
+reverse, as we show with 7 atoms. We give a time range where the
+ordering is guaranteed and use a third retention to estimate $B$ more
+precisely at short times.
+
+Even if the class $5$ measurement can be made, the sweeps have a serious
+limitation. We exhibit 2 tables differing by a unit at $(1,1)$ whose
+sweep signals differ by less than $2\times10^{-14}$ throughout. This
+is why we propose the resonant experiment. Both designs require calibrated
+control of the gas. The existing measurements leave the origin of the loss open.
+
+The paper is organized as follows. In Sections 1--3 we discuss the holmium
+data, the ambiguity of a decay curve and the effect of removing atoms.
+In Section 4 we obtain the retention probabilities from the microwave
+coupling. In Sections 5--6 we compute the rank of the sweeps and solve
+the problem at spin 11. In Sections 7--8 we study resonant pulses and
+optimize their length and number. Section 9 deals with phase
+measurements, including a way of distinguishing the signs of the
+magnetic quantum numbers. We end with the experiment on holmium.
+
+\medskip
+\noindent\textit{Acknowledgments.} We thank Claude for the proof that 195
+areas are necessary at $37.123451433$, the accompanying programs and
+tables, the question about longer intervals, the test at an arbitrary delay,
+and the example with many targets in Section 3.
+
+\section{Trapped holmium}
+
+A disappearance experiment begins with a choice of trap. For holmium
+there are at least 3 relevant preparations, and it is useful to see just
+how different their interpretation can be.
+
+In a magnetic trap the orientation of the magnetic moment determines
+whether the atom is trapped at all. In their work on dysprosium,
+Newman et al.\ \cite{Newman} also report measurements on holmium. At
+$690\pm50$ mK they infer a magnetic reorientation coefficient of
+$(5\pm2)\,10^{-12}\ {\rm cm}^3/{\rm s}$. The hyperfine composition enters
+the conversion of the observed loss to a collision rate.
+
+In a magneto-optical trap there is resonant light as well. Miao, Hostetter,
+Stratis and Saffman \cite{Miao} obtained lifetimes of $10$--$43$ ms.
+They report a typical population of $1.5\times10^4$ atoms, and infer that
+over $99\%$ of them occupy $F=11$. Their data showed no clear evidence of fast
+two-body loss. Hemmerling et al.\ \cite{Hem} likewise found no evidence
+requiring a two-body term in their analysis of the trap.
+
+The experiment of interest here is the optical dipole trap of Yip
+\cite[Chapter 3]{Yip}, operating at 532 nm. The remaining atoms were
+observed after a variable holding time. The atoms were not optically
+pumped into a single magnetic sublevel. We shall consider a mixture
+within $F=11$. The purity reported for the magneto-optical trap above
+must be checked again after transfer.
+
+Here are the results in Yip \cite[Table 3.2 and Fig.~3.12]{Yip}.
+At each trap power the exponential fit and the joint fit describe the
+same decay data. The respective equations are
+\[
+ \dot N=-\gamma N,\qquad \dot N=-\alpha N-\beta N^2.
+\]
+We keep the signal convention of the experiment, with the 3 fitted
+coefficients in $\mathrm{s}^{-1}$, and reproduce the quoted uncertainties.
+\begin{center}
+\renewcommand{\arraystretch}{1.455}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Power & Depth $U/k_B$ & Exponential & Joint fit $\alpha$ & Joint fit $\beta$\\
+\midrule
+2 W & $450\ \mu{\rm K}$ & $19.8\pm2.4$ & $8.42\pm2.10$ & $55.7\pm7.4$\\
+2.5 W & $560\ \mu{\rm K}$ & $19.5\pm1.3$ & $12.9\pm0.9$ & $32.0\pm3.1$\\
+3 W & $670\ \mu{\rm K}$ & $21.1\pm1.2$ & $8.42\pm2.10$ & $27.2\pm4.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The identical entries for $\alpha$ at 2 W and 3 W are as printed in the original table.
+Yip \cite[pp.~48--49]{Yip} discusses collisions in which an atom drops
+from $F=11$ to $F=10$. Contrary to expectation, the fitted quadratic
+coefficient $\beta$ decreased as the trap power increased. Yip regarded
+the results of the collision measurements as inconclusive.
+
+\begin{center}
+\begin{tikzpicture}[x=8.7cm,y=.0825cm,font=\small]
+\foreach \y in {0,20,40,60}{
+ \draw[black!14] (0,\y)--(1.05,\y);
+ \node[left] at (0,\y) {\y};}
+\foreach \x/\p in {0.06/2,0.53/2.5,1/3}{\node[below] at (\x,0) {\p\ W};}
+\foreach \x/\y/\d in {.06/55.7/7.4,.53/32.0/3.1,1/27.2/4.2}{
+\draw[rust,thick] (\x,{\y-\d})--(\x,{\y+\d});
+\fill[rust] (\x,\y) circle[radius=2.2pt];}
+\foreach \x/\y/\d in {.06/19.8/2.4,.53/19.5/1.3,1/21.1/1.2}{
+\draw[sea,thick] (\x,{\y-\d})--(\x,{\y+\d});
+\fill[sea] (\x,\y) circle[radius=2.2pt];}
+\node[right,rust] at (1.055,32) {Quadratic coefficient};
+\node[right,sea] at (1.055,15) {Exponential rate};
+\node[left] at (0,69) {$\mathrm{s}^{-1}$};
+\end{tikzpicture}
+\end{center}
+The two sets of points refer to different fits. In a separate series
+Yip \cite[Figs.~3.10--3.11]{Yip} changed the chopping frequency during
+loading and readout from 50 to 250 kHz, along with other improvements.
+The dependence of lifetime on power became weaker.
+
+Let $N_{\rm at}$ be atom number, $n=N_{\rm at}\rho$ the spatial density, $\int\rho=1$ and $N=cN_{\rm at}$ the signal. If the true local atom loss rate is $K_2n^2$, integrating gives
+\[
+ \beta_{\rm signal}=\frac{K_2}{cV_{\rm eff}},\qquad
+ V_{\rm eff}=\left(\int \rho^2\right)^{-1}
+ =8\pi^{3/2}\sigma_x\sigma_y\sigma_z
+\]
+for a Gaussian with rms widths $\sigma_i$. Normalizing separately by each initial count changes $c$ again. Mixtures involve several overlaps $\int\rho_i\rho_j$.
+
+In a harmonic trap of fixed geometry with frequencies proportional to $\sqrt P$, a thermal cloud has $V_{\rm eff}\propto(T/P)^{3/2}$. Fixed $K_2$ and $c$ would reproduce the endpoint ratio with $T_3/T_2\simeq2.42$. This example illustrates the need for thermometry. Yip's $150\ \mu{\rm K}$ estimate concerns the MOT. The table alone gives neither the overlap nor a microscopic rate.
+
+Here and below the term pair loss refers to loss caused by an event
+involving 2 atoms. In particular we count 2 lost atoms when both
+participants leave. The distinction between the event rate and the atom
+loss rate matters even in a trap with very few atoms. See the experiments
+of Fuhrmanek et al.\ \cite{Fuhr} and the fluctuation analysis of
+Sortais et al.\ \cite{Sort} on rubidium.
+
+\section{What a decay curve determines}
+
+Consider first the fit involving $\alpha,\beta$. Normalize to
+$S=N/N(0)$ and put $b=\beta N(0)$. For $\alpha,b>0$ the elementary
+solution of the differential equation reads
+\[
+ S(t)=\frac{e^{-\alpha t}}{1+(b/\alpha)(1-e^{-\alpha t})}
+     =(1-q)\sum_{j=1}^\infty q^{j-1}e^{-j\alpha t},
+ \qquad q=\frac b{\alpha+b}.
+\]
+Thus we can obtain precisely the same curve by giving each atom a random
+rate $j\alpha$ with the geometric law on the right, and letting all atoms
+leave independently. For $\alpha=0$ the solution is $1/(1+bt)$, the
+Laplace transform of an exponential distribution of mean $b$.
+
+Now remove a random fraction of the atoms independently of their rates.
+This changes the initial count but leaves the distribution of rates among
+the retained atoms unchanged. Hence the same normalized decay is seen
+at every retention in this independent model.
+
+The freedom to distribute rates is important. A prescribed list of
+23 distinct one-body rates cannot give the infinite series above exactly.
+There are other possible sources of variation, such as the energy of an
+atom in the trap. It is natural to ask how far this ambiguity extends if
+we start from a finite stochastic system, with arbitrary pair rates.
+
+\begin{defn}
+A fixed cloud consists of a finite set $V$ of atoms, with loss clocks
+indexed by $(e,D)$, where $\emptyset\ne D\subset e\subset V$, inclusions
+allowing equality. At rate $r_{eD}\ge0$, the clock removes $D$ if all
+atoms of $e$ are present. The clocks are independent Poisson processes.
+Only removals are allowed.
+\end{defn}
+
+We can take $e=\{a\}$ for one-body loss. For $e=\{a,b\}$ we have
+3 possible clocks, with $D=\{a\},\{b\},\{a,b\}$. A removal of $a$
+disables every clock requiring $a$. Thus the remaining atoms need not
+have independent lifetimes. Related annihilation processes on graphs
+are studied by Penrose and Sudbury \cite{PS}.
+
+\begin{thm}
+Let $V_t$ be the surviving set of a fixed cloud, with $V_0=V$. For
+each $A\subset V$ there is a probability measure $\nu_A$ such that
+\[
+ {\mathbb P}(A\subset V_t)=\int_0^\infty e^{-rt}\,d\nu_A(r)
+\]
+for all $t\ge0$. For a random initial cloud, with random fixed rates
+and $0<E(\#V)<\infty$, the same conclusion holds for the normalized
+mean count $E(\#V_t)/E(\#V)$.
+\end{thm}
+\begin{proof}
+Put $p_A(t)={\mathbb P}(A\subset V_t)$ for a fixed cloud. A clock can
+destroy the event in question only when it removes at least one member
+of $A$, and when all of $A\cup e$ are alive. Hence
+\[
+ -p_A'(t)=\sum_{e,D\,:\,D\cap A\ne\emptyset}r_{eD}p_{A\cup e}(t).
+\]
+In vector notation $-p'=Lp$ with every entry of $L$ positive or zero.
+Iterating gives
+\[
+ (-1)^k p^{(k)}(t)=L^k p(t)\ge0
+\]
+entrywise. The assertion follows from the Bernstein theorem on completely
+monotone functions, as in Schilling, Song and Vondra\v cek \cite{SSV},
+and from $p_A(0)=1$. For the last assertion sum over all singletons,
+average over the starting cloud and divide by $E(\#V)$. Equivalently,
+take a mixture of the conditional laws weighted by the starting count.
+\end{proof}
+
+For example, consider 2 overlapping pairs $\{1,2\},\{2,3\}$, removing
+both participants at rates $a,b>0$. At the first event only a single
+atom remains. Thus the mean count is $1+2e^{-(a+b)t}$. An independent
+population in which a third of the atoms are permanently protected
+gives the same normalized signal. In the first model the count is always
+odd, and already its distribution distinguishes the models.
+
+One can also see why the measure for a single fixed cloud has finite
+support. Order the subsets by cardinality, so that $L$ is triangular.
+With $P$ its characteristic polynomial, $P(-d/dt)p_A=0$ by
+Cayley--Hamilton. Applying the same polynomial again gives
+\[
+ \int_0^\infty P(r)^2 e^{-rt}\,d\nu_A(r)=0\qquad(t>0).
+\]
+The support is therefore contained in the diagonal entries of $L$.
+A random cloud need have no such common finite set.
+
+How accurately could a small number of free rates mimic a decay of this
+type? We consider equally spaced measurements, including the initial
+one. The following estimate applies to every distribution of the rates.
+
+\begin{prop}
+Let $S(t)=\int_0^\infty e^{-rt}\,d\nu(r)$ for a probability measure
+$\nu$. For $\Delta>0$ and $m\ge1$ there is a positive mixture $T$ of
+at most $m$ exponentials of rates $r_j\ge0$, of total weight $1$, with
+\[
+ S(k\Delta)=T(k\Delta)\quad(0\le k<2m),\qquad
+ 0\le S(2m\Delta)-T(2m\Delta)\le4/16^m.
+\]
+The bound is independent of the sampling interval.
+\end{prop}
+\begin{proof}
+Take the law $\mu$ of $X=e^{-r\Delta}$, so our readings are the
+moments of $X$. If its support has at most $m$ points, keep the law.
+Otherwise Gaussian quadrature gives $m$ nodes in $(0,1)$ and positive
+weights exact through degree $2m-1$, see Gautschi \cite{Gau}. A node
+$x$ corresponds to the rate $-\log(x)/\Delta$.
+
+For the next moment let $p$ be the monic node polynomial. The difference
+$x^{2m}-p(x)^2$ is integrated exactly. Hence the error is $\int p^2d\mu$.
+By orthogonality this is the minimum over monic polynomials of degree
+$m$. The test polynomial $2^{1-2m}T_m(2x-1)$, with $T_m$ the Chebyshev
+polynomial of the first kind, has supremum norm $2^{1-2m}$ on $[0,1]$.
+Squaring gives the assertion.
+\end{proof}
+
+In particular 12 free rates suffice for 24 readings and the next
+discrepancy is at most $1.43\times10^{-14}$ of the initial signal.
+Assigning these artificial rates to specific states of holmium would
+require additional information. Also, the fixed cloud hypothesis can
+fail, for instance during redistribution of the internal states. Our
+next observations will use only the rates at the instant of preparation.
+
+\section{Removing atoms}
+
+Suppose a gas can be prepared repeatedly under the same conditions. We
+choose a waiting time, keep it fixed, then select atoms at random and
+start the clock. In probability this operation is called thinning.
+Partial transfer of a controlled fraction of a trapped gas has been used
+for imaging by Seroka et al.\ \cite{Seroka}. We specify what a control
+of this kind would have to achieve here.
+
+Label the classes $0,\ldots,F$. A realization before selection can include
+positions and velocities, individual spin states, and a random number of
+atoms. Conditional on it, write $a_p$ for the initial loss rate due to
+atom $p$ alone and $b_{pq}$ for the initial expected number lost per unit
+time due to the unordered pair $\{p,q\}$. For example, in the notation
+of Section 2 we have
+\[
+ b_{pq}=r_{\{p,q\},\{p\}}+r_{\{p,q\},\{q\}}+2r_{\{p,q\},\{p,q\}}.
+\]
+We assume that the contributions add, have finite expected sum and are
+unchanged for surviving participants by the removal of other atoms.
+We assume differentiation of the mean at time zero is allowed, as holds
+for fixed clouds under the integrability hypothesis by domination.
+
+\begin{defn}
+Write $\mu>0$ for the finite original mean count. The coefficients
+$A_i$ and $W_{ij}$ are given by
+\[
+ A_i=\frac1\mu E\left(\sum_{p\ \mathrm{in}\ i}a_p\right),\qquad
+ W_{ij}=\frac1\mu E\left(\sum_{\{p,q\}\ \mathrm{in}\ (i,j)} b_{pq}\right)
+ \qquad (i\le j),
+\]
+where each unordered pair of distinct atoms occurs once, including
+pairs within the same class.
+\end{defn}
+
+For $i=|m_F|$ this definition allows completely different rates for the
+two signs. Even in the special case of a constant rate $b$ for pairs
+in class $i$, their weight is $bE(N_i(N_i-1))/(2\mu)$, with $N_i$ the
+random class population. In general we are recovering a contribution to
+the initial loss, including the populations and the spatial overlaps.
+
+\begin{thm}
+Keep each atom independently with probability $x_i$ in class $i$,
+conditional on the original cloud. Write $M_x(t)$ for the mean count
+after retention and a further time $t$. Under the initial rate assumptions,
+\[
+ R(x)=-\frac{M_x'(0)}{\mu}=\sum_i A_ix_i+Q(x),\qquad
+ Q(x)=\sum_{i\le j}W_{ij}x_ix_j.
+\]
+In particular $Q(x)=2R(x)-4R(x/2)$ for every $x\in[0,1]^{F+1}$.
+\end{thm}
+\begin{proof}
+An atom contributes with probability $x_i$ and a pair contributes with
+probability $x_ix_j$, also for $i=j$. Take conditional expectations
+of the contributions, then average the result. The last formula follows
+by homogeneity.
+\end{proof}
+
+This explains our convention for counting measurements. A reading of $Q$
+usually costs 2 slopes of the mean count, each of which requires repeated
+preparation. Normalizing both slopes by the same unthinned mean removes
+a common gain. Normalizing by the count after each selection would
+change the formula.
+
+For a first experiment there is no need to distinguish spins. With
+$x=u{\bf1}$, abbreviate $M_x$ by $M_u$. As $M_u(0)=u\mu$, we obtain
+\[
+ h(u)=-\frac{M_u'(0)}{M_u(0)}=A+uB,\qquad
+ A=\sum_i A_i,\quad B=\sum_{i\le j}W_{ij}.
+\]
+In particular the total initial pair contribution is
+\[
+ \boxed{\quad B=2\big(h(1)-h(1/2)\big).\quad}
+\]
+A quarter retention provides the check $2h(1/4)=3h(1/2)-h(1)$.
+A three-body term would add a multiple of $u^2$ to $h(u)$. A dependence
+of the temperature or the state composition on the removal pulse can
+also spoil this test.
+
+The slope at the origin is a limiting quantity. For the loss clocks of
+Section 2 we can give a conservative bound from a single short interval.
+
+\begin{prop}
+Suppose every clock involves at most $2$ atoms and the sum of rates of
+clocks removing any given atom is at most $\Lambda>0$ in every cloud.
+For $\delta>0$ put
+\[
+ d_\delta(u)=\frac{1-M_u(\delta)/M_u(0)}{\delta},\qquad
+ g_\delta=\frac{1-e^{-2\Lambda\delta}}{2\Lambda\delta}.
+\]
+Then $g_\delta h(u)\le d_\delta(u)\le h(u)$ for $0<u\le1$. In particular
+$2(d_\delta(1)-d_\delta(1/2)/g_\delta)$ is a lower bound for $B$.
+\end{prop}
+\begin{proof}
+Condition on the thinned cloud. A clock initially available remains
+available at time $t$ with probability at least $e^{-2\Lambda t}$.
+Indeed it suffices that none of the clocks removing any of its
+participants has rung. No clock can become newly available.
+Multiply these bounds by the initial contributions, sum and integrate
+from $0$ to $\delta$. Averaging and dividing by $\delta M_u(0)$ gives
+the 2 inequalities. Use opposite ends of the intervals for the difference.
+\end{proof}
+
+The one-body rate can be large enough to obscure the last lower bound.
+There is a direct way to eliminate this background, valid at any delay.
+We use the clocks of Section 2 with at most 2 participants, allowing a
+random finite cloud with finite positive mean and finite mean initial
+loss. Conditional on the original cloud, the uniform retention is
+independent from atom to atom and independent of the clocks. Write
+\[
+ S(u,t)=\frac{M_u(t)}{u\mu},\qquad d_t(u)=\frac{1-S(u,t)}t .
+\]
+
+\begin{thm}
+For $0<u,v\le1$ and $t>0$ the initial pair contribution $B$ satisfies
+\[
+ -vB\le d_t(u)-d_t(v)\le uB.
+\]
+If also the rate of removal of each atom is bounded by $\Lambda>0$,
+put $x=\Lambda t$ and $\psi(x)=1-\log(\cosh x)/x$. Then
+\[
+ d_t(1)-d_t(v)\ge e^{-x}\big(\psi(x)-v\big) B
+\]
+whenever $0<v\le\psi(x)$. In particular, if $v<\psi(x)$ the strict
+inequality $d_t(1)>d_t(v)$ is equivalent to $B>0$.
+\end{thm}
+\begin{proof}
+Fix the original cloud and retain a specified atom $p$. Let $c_{pj}$
+sum the rates of pair clocks involving $j$ that remove $p$, and put
+$c_p=\sum_{j\ne p}c_{pj}$. Thus $E(\sum_p c_p)=\mu B$. Suppress all
+clocks removing $p$, leaving those which require $p$ but only remove
+its partner. Let $T_j$ be the time spent by $j$ in this modified cloud
+up to time $t$, with $T_j=0$ if $j$ was discarded initially.
+
+The suppressed clocks are independent of this evolution. The probability
+$q_p(u)$ that $p$ survives conditional on its retention is therefore
+\[
+ q_p(u)=e^{-a_pt} E_u\left(\exp\left(-\sum_{j\ne p}c_{pj}T_j\right)\right).
+\]
+Indeed up to the first effective ring of a suppressed clock the two
+systems agree. Since $E_u(T_j)\le ut$, Jensen's inequality gives
+\[
+ e^{-a_pt-uc_pt}\le q_p(u)\le e^{-a_pt}.
+\]
+In particular $0\le e^{-a_pt}-q_p(u)\le uc_pt$. Now
+$S(u,t)=E(\sum_p q_p(u))/\mu$. Subtract the same one-body background
+for both retentions and average to obtain the first assertion.
+
+For the other assertion take $u=1$. Assume $c_p>0$, since otherwise
+the background is exact. The time $T_j$ dominates the minimum of $t$
+and an exponential time of rate $\Lambda$. Indeed no removal of $j$
+is possible before one of its removal clocks rings. Hence
+\[
+ E_1(e^{-\Lambda T_j})\le
+ e^{-2x}+\int_0^t\Lambda e^{-2\Lambda s}\,ds
+ =\frac{1+e^{-2x}}2=e^{-x\psi(x)}.
+\]
+By convexity of the exponential, followed by concavity of the power
+$c_p/\Lambda\le1$, we obtain
+\[
+ e^{a_pt}q_p(1)
+ \le\sum_{j\ne p}\frac{c_{pj}}{c_p}E_1(e^{-c_pT_j})
+ \le\sum_{j\ne p}\frac{c_{pj}}{c_p}
+           \left(E_1(e^{-\Lambda T_j})\right)^{c_p/\Lambda}
+ \le e^{-c_pt\psi(x)}.
+\]
+Compare with the lower bound on $q_p(v)$. As $a_p+c_p\le\Lambda$ and
+$v\le\psi(x)\le1$, the mean value theorem gives
+\[
+ q_p(v)-q_p(1)\ge e^{-x}c_pt\big(\psi(x)-v\big).
+\]
+Summing and averaging proves the assertion.
+\end{proof}
+
+Since $\log\cosh x$ is strictly convex and vanishes at zero, $\psi$
+decreases from 1 to 0. Thus at any fixed delay a sufficiently small
+second retention will separate the 2 hypotheses in exact arithmetic.
+The roots of $\psi(x)=1/2$ and $\psi(x)=1/4$ are about $1.219$ and
+$2.756$, respectively. Applying the same argument to the half cloud,
+whose pair contribution per retained atom is $B/2$, we obtain
+\[
+ d_t(1)>d_t(1/2)>d_t(1/4)
+\]
+for $B>0$ and $\psi(x)>1/2$. This uses the fact that 2 successive
+independent selections of fraction $1/2$ give a quarter cloud.
+
+For a more precise estimate of $B$ we shall use all 3 readings at a
+common short delay. We keep the same clock assumptions, including
+the uniform bound $\Lambda$.
+
+\begin{lem}
+In this model, for $x=\Lambda t<1$ and $0<u\le1$ we have an absolutely
+convergent expansion
+\[
+ S(u,t)=\sum_{k\ge0}(-u)^k a_k(t),\qquad
+ 0\le a_{k+1}(t)\le x a_k(t).
+\]
+The coefficient of the first power satisfies
+\[
+ e^{-x}\frac{1-e^{-x}}x\,Bt\le a_1(t)\le Bt,
+\]
+where $B$ is the initial pair contribution per original mean atom.
+\end{lem}
+\begin{proof}
+Condition on the cloud before selection. Let $p_A(t)$ be the probability
+that all members of $A$ remain, including the requirement of surviving
+the initial thinning. Group the terms of the equation in Section 2
+according to the atom outside $A$, if any. This gives
+\[
+ -p_A'=\lambda_Ap_A+\sum_{j\notin A} b_{Aj}p_{A\cup\{j\}},
+ \qquad p_A(0)=u^{\#A}.
+\]
+Here $\lambda_A$ sums the rates of clocks entirely within $A$, and
+$b_{Aj}$ sums the rates of clocks involving $j$ and removing a member
+of $A$. Thus $\lambda_A$ increases under inclusion, with
+\[
+ \lambda_A\le(\#A)\Lambda,\qquad
+ \sum_{j\notin A}b_{Aj}\le(\#A)\Lambda .
+\]
+
+Start at a singleton $A_0$ and iterate variation of constants. Each
+step adds one atom, so the expansion terminates for a fixed cloud. A
+chain $A_0\subset\cdots\subset A_k$, with $A_i=A_{i-1}\cup\{j_i\}$,
+contributes $u(-u)^k$ times $\prod_{i=1}^k b_{A_{i-1}j_i}$ times
+\[
+ e^{-\lambda_0t}\int_{t\ge s_1\ge\cdots\ge s_k\ge0}
+ \exp\left(-\sum_{i=1}^k(\lambda_i-\lambda_{i-1})s_i\right)
+ ds_1\cdots ds_k,
+ \qquad \lambda_i=\lambda_{A_i}.
+\]
+Sum the coefficients over starting atoms, average over the original
+cloud and divide by $\mu$. These are the $a_k(t)$, with $a_0(t)\le1$.
+
+For a chain of length $k\ge1$ the weighted mean of $s_k$ in this integral
+is at most $t/(k+1)$. Indeed the affine change
+\[
+ s_i\longmapsto z+(1-z/t)s_i,\qquad 0\le z\le t,
+\]
+maps the simplex onto its part with $s_k\ge z$, with Jacobian
+$(1-z/t)^k$. Each coordinate increases, so the integrand can only
+decrease. Integrating the resulting bound on the tail probability
+from $0$ to $t$ gives the assertion.
+
+On appending a step, the sum of the new rates is at most $(k+1)\Lambda$.
+The new integral has an extra factor bounded by $s_k$, since the
+additional exponential is at most one. For $k=0$ the extra factor is
+at most $t$. This proves $a_{k+1}\le x a_k$, justifying the averaging
+of the expansion even for unbounded initial counts.
+
+For $k=1$ the rates summed over starting singletons count each pair
+event once per atom removed. Their expected sum is $\mu B$. Since
+$\lambda_0\le\Lambda$ and $\lambda_1\le2\Lambda$, the time integral
+including its prefactor lies between
+\[
+ \int_0^t e^{-\Lambda(t-s)-2\Lambda s}\,ds
+ =t e^{-x}\frac{1-e^{-x}}x
+ \quad\text{and}\quad t.
+\]
+This gives both bounds for $a_1$.
+\end{proof}
+
+The combination $d_t(1)-3d_t(1/2)+2d_t(1/4)$ vanishes on affine
+functions of the retention. Its sign at positive time tells us how to
+correct the estimate obtained from 2 fractions.
+
+\begin{thm}
+For the fixed one-body and pair clocks above, assume $0<x=\Lambda t<4/7$.
+With $d_t(u)=(1-M_u(t)/(u\mu))/t$ put
+\[
+ \begin{split}
+ C_t&=d_t(1)-3d_t(1/2)+2d_t(1/4),\\
+ R_t&=-2d_t(1)+10d_t(1/2)-8d_t(1/4).
+ \end{split}
+\]
+Then the initial pair contribution $B$ satisfies
+\[
+ C_t\le0,\qquad
+ \left(1-\frac{7x^2}8\right)e^{-x}\frac{1-e^{-x}}x B
+ \le R_t\le B .
+\]
+If $B>0$ then $d_t(1)>d_t(1/2)>d_t(1/4)$. If $B=0$ the $3$ readings
+are equal.
+\end{thm}
+\begin{proof}
+The ordering follows from Theorem 3.4 since $x<4/7$ implies
+$\psi(x)>1/2$ by $\log\cosh x\le x^2/2$. When $B=0$ the same theorem
+gives equality. Abbreviate $a_k(t)$ by $a_k$. Substitution gives
+\[
+ \begin{split}
+ tC_t&=\sum_{k\ge2}(-1)^{k+1}
+           (1-2^{-k})(1-2^{1-k})a_k,\\
+ tR_t&=a_1+\sum_{k\ge3}(-1)^k
+           2(1-2^{-k})(1-2^{2-k})a_k .
+ \end{split}
+\]
+In each series the ratio of successive multipliers of $a_k$ in absolute
+value decreases with $k$, since each factor has the form $1-c2^{-k}$
+with $c>0$. The initial ratios are $7/4$ and $45/28$, respectively.
+Consequently both sums start with a negative term and have decreasing
+magnitudes, with the convention that a zero term ends the series.
+In particular $C_t\le0$ and
+\[
+ a_1-\frac78a_3\le tR_t\le a_1.
+\]
+Use $a_3\le x^2a_1$ and the estimates for $a_1$ in the lemma.
+\end{proof}
+
+In particular we have the exact identity
+\[
+ R_t=2\big(d_t(1)-d_t(1/2)\big)-4C_t .
+\]
+The correction raises the lower bound on $B$ whenever $C_t<0$.
+In return the subtraction is more sensitive to noise. If each reading
+has simultaneous absolute error at most $\eta$, the errors in $C_t$
+and $R_t$ are bounded by $6\eta$ and $20\eta$, respectively.
+
+The strict sign has a simple interpretation. Call a pair active if it
+has a clock of positive rate. A shared atom can disable a second pair
+by leaving in a collision with the first.
+
+\begin{cor}
+Under the assumptions of the theorem, $C_t<0$ precisely when with positive
+probability there are $2$ distinct active pairs sharing an atom which at
+least one of the pairs can remove. In the absence of such pairs, $d_t(u)$
+is affine in $u$ at every $t>0$.
+\end{cor}
+\begin{proof}
+The alternating estimate is strict precisely when $a_2>0$. For a
+chain of length 2 the first step selects an active pair, starting at an
+atom it can remove. The next step uses an outside atom in a pair which
+can remove a member of the first pair. Conversely, put the pair which
+can remove the shared atom second and start at a removable member
+of the other pair. This gives a positive term of $a_2$. Without such chains there are no longer chains either. The conditional
+expansion then terminates after degree one for every time. Averaging
+preserves this affine dependence, since $a_0\le1$ and $a_1\le Bt$.
+\end{proof}
+
+For example, the negative sign of $C_t$ can arise entirely from binary
+losses. A strictly positive value beyond the error bound would challenge
+the fixed-clock assumptions or the preparation. An initial fractional rate
+$A+uB+u^2H$ would give $\lim_{t\downarrow0} C_t=3H/8$.
+
+The restriction on observation time has a real purpose. The following
+example also explains why the loss of just one participant in a collision
+deserves attention.
+
+\begin{prop}
+There is a fixed cloud of $7$ atoms with pair clocks alone and $B>0$
+for which the sign of $d_t(1)-d_t(1/2)$ changes exactly once on
+$0<t<\infty$, from positive to negative.
+\end{prop}
+\begin{proof}
+Call the atoms $0,1,\ldots,6$. The pair $\{0,1\}$ removes atom 1 at
+rate 5. Each pair $\{1,j\}$ with $2\le j\le6$ removes $j$ at rate 1.
+No other clocks act. Thus $B=(5+5)/7>0$.
+
+Write $z=e^{-t}$. The expected loss of atom 1 is $u^2(1-z^5)$. If
+atom 1 and a target $j$ are retained but 0 is absent, the target leaves
+by time $t$ with probability $1-z$. If all 3 are retained, its removal
+must precede that of atom 1. This has probability
+\[
+ \int_0^t e^{-s}e^{-5s}\,ds=\frac{1-z^6}{6}
+\]
+by time $t$. Summing these contributions and dividing by the original
+thinned mean $7u$ gives
+\[
+ 7t\,d_t(u)=u(1-z^5)+5u\left((1-u)(1-z)+\frac{u}{6}(1-z^6)\right).
+\]
+In particular the limits of $t\,d_t(u)$ at $u=1$ and $u=1/2$, as
+$t\to\infty$, are $11/42$ and $47/168$, respectively. To count the
+sign changes, subtract the 2 formulas. We obtain
+\[
+ 56t\big(d_t(1)-d_t(1/2)\big)=-1+10z-4z^5-5z^6 .
+\]
+This polynomial is strictly concave on $0<z<1$, vanishes at 1 and
+has a root between $0.1$ and $0.100005$ by substitution. Since $z$
+decreases with time, the asserted sign change follows.
+\end{proof}
+
+The arrows below point to the atom removed, with rate 5 in orange and
+rate 1 in green. The graph gives the difference between the fractions
+lost in the full and half clouds, in percentage points.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.1cm,y=.87cm]
+\node[draw=rust,circle,inner sep=2pt] (a) at (0,0) {0};
+\node[draw=sea,circle,inner sep=2pt] (b) at (1.1,0) {1};
+\draw[->,rust,thick] (a)--(b);
+\foreach \i/\y in {2/2,3/1,4/0,5/-1,6/-2}{
+ \node[draw=sea,circle,inner sep=2pt] (c\i) at (2.65,\y) {\i};
+ \draw[->,sea,thick] (b)--(c\i);}
+\end{scope}
+\begin{scope}[shift={(4.85cm,-1.05cm)},x=2.16cm,y=.32cm]
+\foreach \y in {-2,0,2,4,6,8}{
+ \draw[black!14] (0,\y)--(4,\y);
+ \node[left] at (0,\y) {$\y$};}
+\draw[black!45] (0,0)--(4,0);
+\foreach \x in {0,1,2,3,4}{\node[below] at (\x,-2) {$\x$};}
+\node[below right] at (4,-2) {$t$};
+\draw[sea,thick] plot coordinates {
+(0.0000000,0.0000000) (0.0200000,1.3357766) (0.0400000,2.4997001) (0.0600000,3.5106979)
+(0.0800000,4.3856541) (0.1000000,5.1396310) (0.1200000,5.7860653) (0.1400000,6.3369438)
+(0.1600000,6.8029600) (0.1800000,7.1936533) (0.2000000,7.5175334) (0.2200000,7.7821913)
+(0.2400000,7.9943982) (0.2600000,8.1601934) (0.2800000,8.2849637) (0.3000000,8.3735127)
+(0.3200000,8.4301241) (0.3400000,8.4586171) (0.3600000,8.4623966) (0.3800000,8.4444975)
+(0.4000000,8.4076242) (0.4200000,8.3541865) (0.4400000,8.2863308) (0.4600000,8.2059683)
+(0.4800000,8.1148005) (0.5000000,8.0143415) (0.5200000,7.9059381) (0.5400000,7.7907875)
+(0.5600000,7.6699537) (0.5800000,7.5443817) (0.6000000,7.4149098) (0.6200000,7.2822817)
+(0.6400000,7.1471561) (0.6600000,7.0101163) (0.6800000,6.8716777) (0.7000000,6.7322958)
+(0.7200000,6.5923719) (0.7400000,6.4522596) (0.7600000,6.3122694) (0.7800000,6.1726739)
+(0.8000000,6.0337113) (0.8200000,5.8955896) (0.8400000,5.7584896) (0.8600000,5.6225680)
+(0.8800000,5.4879600) (0.9000000,5.3547816) (0.9200000,5.2231318) (0.9400000,5.0930945)
+(0.9600000,4.9647398) (0.9800000,4.8381263) (1.0000000,4.7133015) (1.0200000,4.5903038)
+(1.0400000,4.4691630) (1.0600000,4.3499016) (1.0800000,4.2325355) (1.1000000,4.1170748)
+(1.1200000,4.0035246) (1.1400000,3.8918854) (1.1600000,3.7821538) (1.1800000,3.6743228)
+(1.2000000,3.5683825) (1.2200000,3.4643203) (1.2400000,3.3621215) (1.2600000,3.2617691)
+(1.2800000,3.1632445) (1.3000000,3.0665277) (1.3200000,2.9715974) (1.3400000,2.8784312)
+(1.3600000,2.7870060) (1.3800000,2.6972977) (1.4000000,2.6092817) (1.4200000,2.5229331)
+(1.4400000,2.4382264) (1.4600000,2.3551360) (1.4800000,2.2736360) (1.5000000,2.1937004)
+(1.5200000,2.1153032) (1.5400000,2.0384184) (1.5600000,1.9630201) (1.5800000,1.8890825)
+(1.6000000,1.8165798) (1.6200000,1.7454866) (1.6400000,1.6757775) (1.6600000,1.6074276)
+(1.6800000,1.5404120) (1.7000000,1.4747063) (1.7200000,1.4102861) (1.7400000,1.3471276)
+(1.7600000,1.2852072) (1.7800000,1.2245016) (1.8000000,1.1649879) (1.8200000,1.1066435)
+(1.8400000,1.0494462) (1.8600000,0.9933740) (1.8800000,0.9384054) (1.9000000,0.8845193)
+(1.9200000,0.8316947) (1.9400000,0.7799113) (1.9600000,0.7291488) (1.9800000,0.6793876)
+(2.0000000,0.6306081) (2.0200000,0.5827912) (2.0400000,0.5359183) (2.0600000,0.4899710)
+(2.0800000,0.4449310) (2.1000000,0.4007809) (2.1200000,0.3575030) (2.1400000,0.3150803)
+(2.1600000,0.2734962) (2.1800000,0.2327340) (2.2000000,0.1927777) (2.2200000,0.1536115)
+(2.2400000,0.1152198) (2.2600000,0.0775873) (2.2800000,0.0406992) (2.3000000,0.0045408)
+(2.3200000,-0.0309023) (2.3400000,-0.0656443) (2.3600000,-0.0996988) (2.3800000,-0.1330795)
+(2.4000000,-0.1657997) (2.4200000,-0.1978724) (2.4400000,-0.2293104) (2.4600000,-0.2601261)
+(2.4800000,-0.2903320) (2.5000000,-0.3199401) (2.5200000,-0.3489621) (2.5400000,-0.3774097)
+(2.5600000,-0.4052941) (2.5800000,-0.4326266) (2.6000000,-0.4594180) (2.6200000,-0.4856791)
+(2.6400000,-0.5114203) (2.6600000,-0.5366519) (2.6800000,-0.5613840) (2.7000000,-0.5856265)
+(2.7200000,-0.6093890) (2.7400000,-0.6326810) (2.7600000,-0.6555120) (2.7800000,-0.6778909)
+(2.8000000,-0.6998267) (2.8200000,-0.7213282) (2.8400000,-0.7424040) (2.8600000,-0.7630626)
+(2.8800000,-0.7833121) (2.9000000,-0.8031606) (2.9200000,-0.8226162) (2.9400000,-0.8416866)
+(2.9600000,-0.8603793) (2.9800000,-0.8787020) (3.0000000,-0.8966618) (3.0200000,-0.9142661)
+(3.0400000,-0.9315217) (3.0600000,-0.9484357) (3.0800000,-0.9650148) (3.1000000,-0.9812656)
+(3.1200000,-0.9971947) (3.1400000,-1.0128083) (3.1600000,-1.0281128) (3.1800000,-1.0431142)
+(3.2000000,-1.0578186) (3.2200000,-1.0722319) (3.2400000,-1.0863597) (3.2600000,-1.1002078)
+(3.2800000,-1.1137817) (3.3000000,-1.1270868) (3.3200000,-1.1401285) (3.3400000,-1.1529119)
+(3.3600000,-1.1654422) (3.3800000,-1.1777244) (3.4000000,-1.1897633) (3.4200000,-1.2015639)
+(3.4400000,-1.2131309) (3.4600000,-1.2244688) (3.4800000,-1.2355822) (3.5000000,-1.2464755)
+(3.5200000,-1.2571531) (3.5400000,-1.2676193) (3.5600000,-1.2778783) (3.5800000,-1.2879341)
+(3.6000000,-1.2977908) (3.6200000,-1.3074523) (3.6400000,-1.3169225) (3.6600000,-1.3262052)
+(3.6800000,-1.3353041) (3.7000000,-1.3442228) (3.7200000,-1.3529649) (3.7400000,-1.3615339)
+(3.7600000,-1.3699333) (3.7800000,-1.3781663) (3.8000000,-1.3862363) (3.8200000,-1.3941464)
+(3.8400000,-1.4019000) (3.8600000,-1.4095000) (3.8800000,-1.4169496) (3.9000000,-1.4242516)
+(3.9200000,-1.4314090) (3.9400000,-1.4384248) (3.9600000,-1.4453015) (3.9800000,-1.4520422)
+(4.0000000,-1.4586493)
+};
+\fill[rust] (2.30254,0) circle (1.9pt);
+\node[rust,above right] at (2.30254,0) {$t\simeq2.303$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The mechanism is simple. Retaining atom 0 increases the chance of
+losing atom 1, but protects the 5 targets against subsequent loss.
+This protection matters only after there has been time for a second
+collision. In particular a comparison made at a single long delay can
+even give the wrong sign.
+
+There is a version with an earlier reversal in units of $\Lambda^{-1}$.
+Let the guard remove atom 1 at rate one, and let atom 1 remove each
+of $n$ targets at rate $\varepsilon\le1$. We can take $\Lambda=1$,
+since the clocks of the targets do not remove atom 1. At $t=x$ write
+$F(b)=1-e^{-bx}$. The same conditioning gives
+\[
+ 4(n+2)t\big(d_t(1)-d_t(1/2)\big)
+ =2F(1)+n\left(\frac{3\varepsilon}{1+\varepsilon}F(1+\varepsilon)
+                          -F(\varepsilon)\right).
+\]
+Dividing the parentheses by $\varepsilon$ gives a limit of
+$3(1-e^{-x})-x$. Thus for every $x$ beyond the positive root
+$2.821439\ldots$ of $3(1-e^{-x})=x$ we can reverse the ordering
+by first taking $\varepsilon$ small and then $n$ large. This leaves
+a gap between the sufficient time bound and the counterexamples.
+
+In a homogeneous model we can even recover a collision rate at positive
+times. Here is a way of doing this without knowing the initial count
+distribution. It makes use of what happens to preparations containing
+only one or 2 atoms.
+
+\begin{prop}
+Suppose the initial count $N$ has mean $\mu>0$ and $0<L=E(N(N-1))<\infty$.
+Each atom leaves at rate $\alpha$ and each pair collides at rate
+$\gamma>0$, removing $2$ atoms with probability $q$ and one otherwise.
+Assume independent exponential clocks and no other dynamics. With
+$S(u,t)=M_u(t)/(\mu u)$, extended by continuity to $u=0$, we have
+\[
+ S(0,t)=e^{-\alpha t},\qquad
+ D(t)=-\partial_u\log S(0,t)
+ =\frac{L(1+q)\gamma}{2\mu(\alpha+\gamma)}
+       (1-e^{-(\alpha+\gamma)t}).
+\]
+Thus $S(0,t),D(t),D(2t)$ determine $\alpha,\gamma$ for each $t>0$.
+\end{prop}
+\begin{proof}
+Write $m_j$ for the mean at time $t$ starting with $j$ atoms.
+We have $m_1=e^{-\alpha t}$. The probability of still having both atoms
+when starting with 2 is $e^{-(2\alpha+\gamma)t}$. Consequently
+\[
+ m_2'=-\alpha m_2-(1+q)\gamma e^{-(2\alpha+\gamma)t},\qquad
+ m_2=e^{-\alpha t}\left(2-\frac{(1+q)\gamma}{\alpha+\gamma}
+ (1-e^{-(\alpha+\gamma)t})\right).
+\]
+With $J$ the count after thinning, subtract $Jm_1$ from $m_J$. This
+vanishes for $J=0,1$. For $J=2$ its expectation on that event is
+$u^2 L(m_2-2m_1)/2+o(u^2)$. For $J\ge3$ the absolute value is at most
+$J(J-1)$. Conditional on $N$, the expectation of the latter on $J\ge3$,
+divided by $u^2$, tends to zero and is bounded by $N(N-1)$. This proves
+\[
+ M_u(t)=u\mu m_1+\frac{u^2L}{2}(m_2-2m_1)+o(u^2).
+\]
+Division gives the formula for $D$, and finally
+\[
+ \gamma=-\frac1t\log\left(\frac{D(2t)}{D(t)}-1\right)-\alpha .
+ \qedhere
+\]
+\end{proof}
+
+The prefactor still contains the product $L(1+q)/\mu$. The last
+experiment requires an extrapolation in the retention probability and
+a homogeneous gas in the sense of the rate assumptions. For holmium we
+will keep the more general $W_{ij}$ and address the question of how to
+distinguish them.
+
+\section{Microwave selection}
+
+The ground electronic level of $^{165}{\rm Ho}$ has angular momentum
+$J=15/2$ and the nucleus has spin $I=7/2$. By angular momentum addition
+the hyperfine multiplets are
+\[
+ V_{15/2}\otimes V_{7/2}=V_4\oplus V_5\oplus\cdots\oplus V_{11}.
+\]
+The lowest multiplet at zero field is $F=4$. The cooling transition used
+by Miao et al.\ \cite{Miao} starts at the other end, $F=11$. We consider
+a microwave field tuned near the $11\leftrightarrow10$ separation,
+approximately $8.28$ GHz, see \cite{Ho}. Miao \cite[Eq.~6.10 and
+Fig.~6.3]{Thesis} discusses microwave coupling of the hyperfine states.
+
+Take the axis of linear polarization for the $z$ axis and use dimensionless
+angular momenta. With electronic and nuclear coefficients $g,r$ in
+the convention of \cite{Ho}, the coupling is proportional to
+\[
+ gJ_z-rI_z=(g+r)J_z-rF_z .
+\]
+The last term has no matrix element between adjacent multiplets. The
+first term preserves $m=m_F$. The standard angular momentum formula
+of Varshalovich, Moskalev and Khersonskii \cite{VMK}, in the form of
+\cite[Proposition 1.2]{Ho}, is
+\[
+ |\langle F-1,m|J_z|F,m\rangle|
+ =\frac{\sqrt{((K+1)^2-F^2)(F^2-d^2)}}{2F\sqrt{4F^2-1}}
+      \sqrt{F^2-m^2},\qquad K=J+I,\quad d=J-I.
+\]
+Thus the only dependence on $m$ in the transition amplitude is the
+last square root. The states $m=\pm F$ have no partners.
+
+We specify the idealization. Start in the upper multiplet, incoherent in
+the magnetic basis, and isolate this hyperfine line. Work in the rotating
+wave approximation with a common detuning and a uniform field. Neglect
+motion, losses, dephasing and interaction between atoms during the pulse.
+Absorb the common factor in an angular frequency $\Omega>0$. In the
+block $i=|m|<F$ the Hamiltonian in the rotating frame is
+\[
+ H_i(t)=\frac{\hbar}{2}
+ \begin{pmatrix}
+ \Delta(t)&\Omega\sqrt{D_i}\\
+ \Omega\sqrt{D_i}&-\Delta(t)
+ \end{pmatrix},\qquad D_i=F^2-i^2 .
+\]
+The upper state is the first coordinate in this basis. For this
+Hamiltonian the 2 standard pulse shapes give the following selections.
+
+\begin{prop}
+With the initial state in $F$, the probabilities of finding the atom
+again in $F$ are
+\[
+ \begin{array}{ll}
+ x_i=z^{D_i},\quad z=\exp(-\pi\Omega^2/(2v))
+    &\text{for }\Delta(t)=vt,\quad -\infty<t<\infty,\quad v>0,\\[2pt]
+ w_i(s)=(1+\cos(s\sqrt{D_i}))/2
+    &\text{for }\Delta=0\text{ during time }s/\Omega.
+ \end{array}
+\]
+Both formulas include the uncoupled class $i=F$, with retention $1$.
+\end{prop}
+\begin{proof}
+For the sweep, the diabatic survival probability of Zener \cite{Zener}
+is the exponential of $-2\pi$ times the squared off-diagonal coupling in
+angular units divided by the speed of separation of the diagonal entries
+in the same units. This gives $\exp(-\pi\Omega^2 D_i/(2v))$.
+The block decomposition is a simple instance of the degenerate
+Landau--Zener problem of Vasilev, Ivanov and Vitanov \cite{VIV}.
+On resonance the off-diagonal Pauli matrix squares to the identity.
+Exponentiation gives amplitude $\cos(s\sqrt{D_i}/2)$ in the original
+state. Square this amplitude to obtain the second assertion.
+\end{proof}
+
+To turn this transfer into a selection we need a second operation. For
+$x_i$ we have to remove atoms in $F-1$, keeping those in $F$. To obtain
+$1-x_i$ we must remove atoms in $F$ and return all the others to their
+original magnetic states in $F$. An ideal adiabatic swap on the coupled
+blocks would do the latter. The stretched states never enter this arm.
+Both outputs must give the same subsequent loss law for atoms retained
+from a given class.
+
+This selection, followed if needed by independent uniform thinning,
+is a proposed control. The self-repumping behavior discussed by Miao et
+al.\ \cite{Miao} is a reason to check the selectivity of a removal beam.
+For an actual sweep one would also need a frequency window broad compared
+with the coupling and narrow compared with other lines, and a bias field
+and light shifts compatible with the assumed common detuning. A change
+in the energy distribution upon transfer would require separate controls.
+
+For instance, in a weak axial bias field the magnetic factors are
+$g_F=(g+r)(1/2+24/(F(F+1)))-r$. This follows by projecting $J$ onto
+$F$ in each multiplet. With the constants of \cite[Section 6]{Ho} the
+linear shift of the $11\leftrightarrow10$ line has magnitude
+\[
+ |m|\,|g_{11}-g_{10}|\,\frac{\mu_B}{h}
+ \simeq |m|\cdot 60.86\ {\rm kHz/G}
+\]
+per unit field. At $0.1$ G the largest detuning from the $m=0$ line
+is about $61$ kHz in ordinary frequency. We return to its effect in
+Section 8.
+
+In what follows $F$ can be any integer spin when we study the formulas
+as mathematical families.
+
+\section{Sums of squares}
+
+Consider a table $W$ indexed by the unordered pairs
+\[
+ {\cal P}_F=\{(i,j):0\le i\le j\le F\},\qquad
+ N_F=\#{\cal P}_F=(F+1)(F+2)/2.
+\]
+The entries are real since we want to compare 2 possible loss tables.
+Write $Q_W(x)=\sum_{i\le j}W_{ij}x_ix_j$ and call the set of pairs with
+$i^2+j^2=t$ the shell of $t$. Let $s_F$ be the number of nonempty shells.
+The 2 sums we need are
+\[
+ C_t(W)=\sum_{i^2+j^2=t,\ i\le j} W_{ij},\qquad
+ d_i(W)=2W_{ii}+\sum_{j<i}W_{ji}+\sum_{j>i}W_{ij}.
+\]
+Thus $d_i$ is the incident weight at $i$, counting a loop twice.
+
+\begin{lem}
+For $x_i=z^{F^2-i^2}$ the curves $Q_W(x),Q_W({\bf1}-x)$ on $0<z<1$
+are equivalent to the $s_F$ shell sums $C_t$ and the $F+1$ incident sums
+$d_i$.
+\end{lem}
+\begin{proof}
+Indeed we have the 2 polynomial identities
+\[
+ Q_W(x)=\sum_t C_t z^{2F^2-t},\qquad
+ Q_W(x)+Q_W({\bf1})-Q_W({\bf1}-x)=\sum_i d_i z^{F^2-i^2}.
+\]
+The constant $Q_W({\bf1})$ is the sum of the $C_t$. Each polynomial
+has distinct exponents as indexed, including exponent zero. Read off
+the coefficients, or use them to construct the curves.
+\end{proof}
+
+Replacing $F^2-i^2$ by $i^2$ reflects both lists of exponents and
+preserves the answer. There is also a finite version. At any $s_F$
+distinct points of $(0,1)$ the first polynomial determines its
+coefficients. Indeed a nonzero polynomial with $s_F$ terms has at most
+$s_F-1$ positive roots by Descartes' rule. Then $F+1$ complementary
+readings suffice for the second polynomial. This argument concerns
+uniqueness. A Vandermonde system on high powers of $z$ can be very
+poorly conditioned.
+
+We now need the exact dimension of a space of arithmetic functions.
+Following Korec \cite{Korec} we call $f$ square-additive on $0,\ldots,F$ if
+\[
+ i^2+j^2=k^2+l^2\ \Longrightarrow\ f(i)+f(j)=f(k)+f(l)
+\]
+for indices in this interval. In additive combinatorics the map
+$i^2\mapsto f(i)$ is a Freiman homomorphism of order 2 on
+$\{0,1,4,\ldots,F^2\}$. For the linear algebra of such relations see
+Konyagin and Lev \cite{KL}. We count the constants, so quotienting by
+them decreases our dimension by one.
+
+The following is the finite interval form of Korec's result
+\cite[Lemma 2.2, Corollary 2.3 and Theorem 2.4]{Korec}. His descent
+uses only smaller arguments, so it applies without extending the interval.
+We include the calculation to specify the integer relations used below.
+
+\begin{thm}[Korec]
+For $F\ge6$ the real square-additive functions on $0,\ldots,F$ form
+a space of dimension $6$. Restriction to $0,1,2,3,4,6$ is an isomorphism
+onto $\mathbb R^6$. A basis consists of the functions
+\[
+ 1,\quad i^2,\quad {\bf1}_{i\ {\rm odd}},\quad {\bf1}_{3\mid i},\quad
+ {\bf1}_{i=2\ (4)},\quad\chi_5(i),
+\]
+where $\chi_5$ takes the values $0,1,-1,-1,1$ on the successive
+residues modulo $5$.
+\end{thm}
+\begin{proof}
+First use $0^2+5^2=3^2+4^2$ to determine $f(5)$. For every $n\ge7$
+choose $a\in\{-2,-1,0,1,2\}$ with $3n+4a$ divisible by 5. Put
+\[
+ u=\frac{3n+4a}{5},\qquad v=\frac{4n-3a}{5}.
+\]
+Both numbers are integers since $4n-3a=3(3n+4a)\ (5)$.
+We have $u^2+v^2=n^2+a^2$, with $|u|\le(3n+8)/5<n$ and
+$|v|\le(4n+6)/5<n$. Consequently
+\[
+ f(n)=f(|u|)+f(|v|)-f(|a|).
+\]
+This proves the upper bound.
+
+For the periodic functions in the statement, reduce the sum of squares
+modulo $4,3,16,5$, respectively. For instance modulo 16 the residues
+of squares are $0,1,4,9$. Sums involving precisely one 4 give $4,5,13$,
+and 2 copies give 8. None of these residues occurs without a 4.
+Modulo 5 the squares are $0,1,-1$ and their sum as integers lies between
+$-2$ and $2$, hence is known from its residue. The first 2 periodic
+functions count odd terms and multiples of 3 by the same reasoning.
+Evaluating the 6 functions on the stated arguments gives the matrix
+\[
+ \begin{pmatrix}
+ 1&0&0&1&0&0\\
+ 1&1&1&0&0&1\\
+ 1&4&0&0&1&-1\\
+ 1&9&1&1&0&-1\\
+ 1&16&0&0&0&1\\
+ 1&36&0&1&1&1
+ \end{pmatrix}.
+\]
+Its determinant has absolute value $120$. This proves independence
+and finishes the proof.
+\end{proof}
+
+There is a related literature on functional equations restricted to
+positive squares. Phong \cite[Lemma 1]{Phong} already uses several of the
+equal sums which we encounter below. See also K\'atai and Phong
+\cite[Lemmas 1--2]{KP} for the equation $f(A+B)=g(A)+h(B)$ on such sets.
+Here zero has a physical meaning, since atoms with $m_F=0$ constitute
+one of our classes. In particular the relation eliminating 5 uses zero.
+
+We pass from relations on the class labels to relations on the pairs.
+This passage also gives a way to construct the ambiguity without
+evaluating a single microwave curve.
+
+\begin{thm}
+For $F\ge6$ the complementary sweeps have rank and nullity
+\[
+ r_F=s_F+F-5,\qquad k_F=N_F-s_F-F+5.
+\]
+There are $k_F$ integral tables which form a basis of the kernel over
+the reals and generate its integer points freely over $\mathbb Z$.
+They can be constructed by elimination in descending order of the class
+labels, without division.
+\end{thm}
+\begin{proof}
+The shell rows have disjoint supports. A linear combination
+$\sum_i f(i)d_i$ has coefficient $f(i)+f(j)$ at the pair $(i,j)$, so it
+belongs to the span of the shell rows precisely when $f$ is square-additive.
+By Korec's theorem the additional rank is $F+1-6$. This gives the formulas.
+
+For the construction, select in each shell the pair $b$ with the smallest
+larger index, which is unique. For any other pair $e$ in the shell put
+\[
+ U_e=E_e-E_b ,
+\]
+where $E_e$ denotes the coordinate table. These differences are a
+$\mathbb Z$-basis for the tables with zero shell sums, by inspection of
+the entries away from the selected pairs.
+
+For $n=5$ use the difference belonging to $e=(0,5)$. For
+$n=7,\ldots,F$ use that belonging to $e=(|a|,n)$ in the descent above.
+These differences $P_n$ exist because the shell contains a pair with
+both indices smaller than $n$. Thus
+\[
+ d_n(P_n)=1,\qquad d_j(P_n)=0\quad(j>n).
+\]
+For each remaining $U_e$, start at the largest $n$ and subtract the
+current value of $d_n$ times $P_n$. After all these operations, the
+incident vector can be supported only on $0,1,2,3,4,6$. It is orthogonal
+to the 6 vectors of values in Korec's theorem, since the shell sums are
+still zero. Invertibility of the displayed matrix forces it to vanish.
+
+The corrected differences retain an identity matrix in the coordinates
+indexed by the nonselected, nonpivot pairs. Once these coordinates are
+fixed, the triangular equations determine all pivot coefficients uniquely.
+This proves both basis assertions.
+\end{proof}
+
+The use of a determinant of absolute value 120 might suggest exceptional
+characteristics. In fact the integral elimination gives a stronger
+conclusion. All the corrected differences have incident vector zero
+over the integers, and the pivots are units. Reduction over any field
+therefore gives the same rank for the formal shell and incidence matrix.
+Evaluating polynomials on a finite field would be a separate question.
+
+Here are the ranks and remaining numbers of free parameters for a few small spins.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$F$&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+Pairs&15&21&28&36&45&55&66&78&91&105\\
+Shells&15&20&27&34&42&51&61&71&83&94\\
+Rank&15&21&28&36&45&55&66&77&90&102\\
+Nullity&0&0&0&0&0&0&0&1&1&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same matrix occurs in a kinetic problem where no selection is
+performed. Assume now that the classes themselves obey closed rate
+equations, with $p_i>0$, $\sum p_i=1$ and a symmetric interaction
+matrix $K$. Write $L$ for a variable initial load and set
+\[
+ \dot n_i=-n_i\left(\lambda_i+\sum_j K_{ij}n_j\right),\qquad
+ n_i(0)=Lp_i,\qquad S_L(t)=\frac1L\sum_i n_i(t).
+\]
+Closure can fail when one groups states by absolute magnetic quantum number.
+
+\begin{prop}
+Suppose $\lambda_i=a+bi^2$ with $a,b>0$ and $a/b$ nonintegral.
+For known $p_i$ and $\lambda_i$ the map taking $K$ to the curve
+$\partial_L S_L|_{L=0}$ has the rank of the complementary sweeps.
+\end{prop}
+\begin{proof}
+The equations for $n_i/L$ are regular at $L=0$ and have solution
+$p_i e^{-\lambda_i t}$ there. Differentiating and integrating gives
+\[
+ -\partial_L S_L(t)|_{L=0}
+ =\sum_{i,j}\frac{K_{ij}p_i p_j}{\lambda_j}
+ \left(e^{-\lambda_i t}-e^{-(\lambda_i+\lambda_j)t}\right).
+\]
+Set $U_{ij}=(2-\delta_{ij})K_{ij}p_ip_j/(\lambda_i\lambda_j)$
+for $i\le j$. The coefficient at $\lambda_i$ is $\lambda_i d_i(U)/2$,
+and that at $2a+bu$ for shell $u$ is $-(2a+bu)C_u(U)/2$.
+The 2 frequency lists are disjoint by hypothesis. Distinct exponentials
+are independent, and the rescaling from $K$ to $U$ is invertible.
+\end{proof}
+
+The quadratic dependence of the rates needs separate evidence. Section 4
+makes no such assumption. Higher load derivatives could reveal more of $K$.
+
+
+\section{The first ambiguity}
+
+For the upper multiplet of holmium we can do the whole calculation by hand.
+
+\begin{thm}
+The complementary sweeps determine all pair weights for $0\le F\le10$.
+At $F=11$ their kernel is the line spanned by the table $H$ given below.
+Its entries are $+1$ and $-1$ on the respective lines, and zero elsewhere.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$t$&25&50&65&85&100&125&130\\
+\midrule
+\color{sea}$+1$&$(3,4)$&$(5,5)$&$(1,8)$&$(6,7)$&$(0,10)$&$(2,11)$&$(7,9)$\\
+\color{rust}$-1$&$(0,5)$&$(1,7)$&$(4,7)$&$(2,9)$&$(6,8)$&$(5,10)$&$(3,11)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ambiguity persists for all $F\ge11$, even among strictly positive
+tables.
+\end{thm}
+\begin{proof}
+Add the entries of the list
+\[
+ 0,1,4,9,16,25,36,49,64,81,100,121
+\]
+in unordered pairs, with repetition. The 7 columns in the statement
+give all repeated sums. One quick verification is to insert each new
+square $j^2$ in order. The sums $j^2+i^2$, $0\le i\le j$, which already
+occurred at a smaller $j$ are as follows.
+\begin{center}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$j$&$0$--$4$&5&6&7&8&9&10&11\\
+\midrule
+Old sums&none&25&none&50&65&85&100&125,130\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence there are $78-7=71$ shells. A table annihilated by their sums
+is given by multiplying the columns of the signed table by numbers
+$a,b,c,d,e,f,g$ in the order shown. The incident sums at $0,3,4,1,6,2$
+give, respectively,
+\[
+ e=a,\qquad a=g,\qquad a=c,\qquad c=b,\qquad d=e,\qquad f=d .
+\]
+Conversely each incident sum of $H$ vanishes. At vertex 5 for example
+we have $2-1-1=0$. Thus the kernel is exactly the indicated line.
+
+For a smaller spin extend a kernel table by zeros to spin 11. The shell
+and incident sums still vanish, and the $(2,11)$ entry forces the
+multiplier to be zero. For a larger spin extend $H$ by zeros instead.
+Adding a sufficiently small multiple of this extension to a strictly
+positive table preserves strict positivity.
+\end{proof}
+
+Denote by $H^+,H^-$ the positive and negative parts, both with entries
+0 and 1. Each gives a model with 7 contributing pairs. The models have
+disjoint supports, agree for both sweeps and give total loss 7 at full
+retention. They are realizable in the initial rate model by taking a
+fixed cloud containing at least 2 atoms per class and assigning equal
+rates within each class pair to produce the indicated totals.
+
+More generally if $W^0$ is one solution of the measured equations, all
+solutions are $W^0+\tau H$. Provided the unaffected entries are positive
+or zero, the allowed interval is
+\[
+ -\min_{H_{ij}=1}W^0_{ij}\ \le\ \tau\ \le\
+ \min_{H_{ij}=-1}W^0_{ij}.
+\]
+It may reduce to a point on the boundary. An additional measurement at
+$x$ determines $\tau$ precisely when $Q_H(x)\ne0$. Let us determine how
+large the denominator in this inversion can be.
+
+\begin{thm}
+At spin $11$ the range of $Q_H$ on the retention cube $[0,1]^{12}$ is
+$[-9/4,3]$. A maximizing choice is to keep exactly the classes
+$5,6,7,9$. Among changes of one class from full retention, only class
+$5$ distinguishes the tables. More precisely
+\[
+ Q_H({\bf1}-\delta e_i)=\delta^2{\bf1}_{i=5}
+\]
+for each $0\le\delta\le1$, where $e_i$ denotes a coordinate vector.
+\end{thm}
+\begin{proof}
+Since $d(H)=0$, polarization gives $Q_H({\bf1}-x)=Q_H(x)$.
+The assertion on changing one class follows by inspecting the diagonal.
+For the full range, arrange the 14 monomials as follows,
+\[
+ \begin{split}
+ Q_H(x)={}&(x_0-x_5)(x_{10}-x_5)+(x_1-x_6)(x_8-x_7)\\
+          &+(x_4-x_{11})(x_3-x_7)+(x_2-x_7)(x_{11}-x_9).
+ \end{split}
+\]
+The expression is affine in $x_7$. It suffices to bound it at the
+endpoints, and by complementation we need only consider $x_7=0$.
+The first term lies in $[-1/4,1]$, since its minimum for fixed $x_5$
+is $-x_5(1-x_5)$. The second lies in $[-1,1]$. The last line becomes
+\[
+ x_3x_4-x_2x_9+(x_2-x_3)x_{11}.
+\]
+At $x_{11}=0$ it is a difference of numbers in $[0,1]$. At $x_{11}=1$
+it is $x_2(1-x_9)-x_3(1-x_4)$, with the same bound. Adding gives
+the desired interval. The indicated choice attains 3. For the minimum
+take $x_i=1$ for $i=3,6,8,10,11$, take $x_5=1/2$ and set all other
+coordinates to zero. Continuity gives the whole interval.
+\end{proof}
+
+For example, suppressing class 5 by one half gives a signal difference
+of only $1/4$ between the 2 tables $H^+,H^-$. Keeping $5,6,7,9$ gives
+a difference 12 times as large. The next assertion concerns precisely
+one further reading of the quadratic signal.
+
+\begin{cor}
+Suppose both curves are known exactly and the admissible interval of
+$\tau$ has length at least $2\varepsilon/3$. With one additional
+reading of $Q$ having absolute error at most $\varepsilon$, the smallest
+worst case error for $\tau$ is $\varepsilon/3$ over all retention
+profiles and estimators.
+\end{cor}
+\begin{proof}
+Use a maximizing profile and subtract $Q_{W^0}(x)$ from the reading
+before dividing by 3. Conversely take 2 parameters at distance
+$2\varepsilon/3$. Their predictions at any profile differ by at most
+$2\varepsilon$. The midpoint can be reported in either case.
+\end{proof}
+
+There is a second difficulty with sweeps. Even a parameter uniquely
+determined by exact curves can be almost impossible to measure this way.
+The following example uses only classes $0,\ldots,6$ and is independent
+of the missing direction just found.
+
+\begin{prop}
+At spin $11$ there exist $2$ tables with entries greater than or equal
+to zero whose $(1,1)$ entries differ by $1$, while each of their $2$
+sweep curves differs uniformly by less than $2\times10^{-14}$. Their
+incident sums are identical.
+\end{prop}
+\begin{proof}
+Consider the signed table $U$ defined by the square of a linear form,
+\[
+ Q_U(x)=\left(\frac{462x_0-792x_1+495x_2-220x_3+
+                         66x_4-12x_5+x_6}{792}\right)^2 .
+\]
+The coefficients in the numerator sum to zero. Thus $d(U)=0$, the
+complement gives the same answer and the entry at $(1,1)$ is $1$. In particular this entry is untouched by $H$.
+
+Write $z=e^{-t}$. The numerator on the first sweep is $e^{-121t}$
+times a linear combination of $e^{i^2t}$ for $0\le i\le6$. For nodes
+$b_i=i^2$, the coefficients are
+\[
+ c_i=\frac{12!}{2}\prod_{0\le j\le6,\ j\ne i}(b_i-b_j)^{-1}
+     \qquad(0\le i\le6).
+\]
+This follows by multiplication, or by reading off the 7 integers above.
+By the mean value theorem for divided differences, the combination
+$\sum_i c_i e^{b_i t}$ equals $12!\,t^6e^{\xi t}/(2\cdot6!)$ for some
+$0\le\xi\le36$. Therefore
+\[
+ |Q_U(x)|\le
+ \left(\frac{12!}{2\cdot6!\cdot792}\right)^2 t^{12}e^{-170t}
+ \le \left(\frac{12!}{2\cdot6!\cdot792}
+               \left(\frac{6}{85e}\right)^6\right)^2
+ < 2\times10^{-14}.
+\]
+Take the positive and negative parts of $U$ as the 2 tables.
+\end{proof}
+
+Even the optimal extra reading for $H$ presupposes that the other
+directions have been resolved. The preceding example motivates using
+a different pulse from the outset.
+
+
+\section{Resonant pulses}
+
+Let us keep the microwave frequency at resonance and vary the duration.
+In the notation of Section 4 the retention probabilities for holmium are
+\[
+ w_i(s)=\frac{1+\cos(\omega_i s)}2,\qquad
+ \omega_i=\sqrt{121-i^2},\qquad 0\le i\le11.
+\]
+There are only 11 moving coordinates. The remaining one, $w_{11}=1$,
+will supply the constant function. The following table explains what
+is special about the other 11 coordinates.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$\omega_i^2$&121&120&117&112&105&96&85&72&57&40&21\\
+Squarefree part&1&30&13&7&105&6&85&2&57&10&21\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the nonzero $\omega_i$ are linearly independent over
+$\mathbb Q$. We use here the classical independence of square roots of
+distinct squarefree positive integers, including 1, see Besicovitch
+\cite{Bes}. For completeness, adjoin the square roots of the primes
+involved in succession. Inductively the products of distinct roots form a
+basis, and changing their individual signs gives the automorphisms.
+If the next prime had a square root in the preceding field, every sign
+change would take it to itself or its negative. Such a simultaneous
+eigenvector is a rational multiple of a single basis product, since
+different products have different sign characters. Squaring contradicts
+unique factorization. The extension therefore doubles the degree and
+each previous sign choice extends with either sign on the new root.
+
+\begin{thm}
+For an integer $F\ge1$ put $\omega_i=\sqrt{F^2-i^2}$ and
+$w_i(s)=(1+\cos(\omega_i s))/2$. Suppose the squarefree parts of
+$\omega_i^2$ for $0\le i<F$ are distinct. Then $Q_W(w(s))$ determines
+every entry of $W$. For $0<h<\pi/(2F)$ it suffices to take $s=kh$ with
+$0\le k<1+F(F+1)$.
+\end{thm}
+\begin{proof}
+Put $c_i=\cos(\omega_i s)$, with $c_F=w_F=1$. Then
+$w_i=(c_F+c_i)/2$ for $i<F$, an invertible linear change of coordinates.
+It induces an invertible change on quadratic forms.
+
+In the $c$ coordinates the constant and the $F$ single cosines arise
+from the products with $c_F$. For $i,j<F$ use
+\[
+ 2c_i c_j=\cos((\omega_i+\omega_j)s)+\cos((\omega_i-\omega_j)s).
+\]
+Each sum frequency occurs in exactly one of these products, and none
+can occur as an absolute difference, a singleton or zero. This follows
+by comparing the coordinates in the rationally independent list
+$\omega_0,\ldots,\omega_{F-1}$. Thus the product coefficients can be
+read first, followed by the singletons and the constant.
+
+Counting zero, singletons, doubles, sums of distinct frequencies and
+positive differences, in that order, gives
+\[
+ 1+F+F+2\binom F2=1+F(F+1)
+\]
+distinct frequencies $\nu$ in $[0,2F]$. The values $\cos(h\nu)$ are
+distinct. The matrix of samples has entries
+$\cos(kh\nu)=T_k(\cos(h\nu))$. This is an invertible polynomial
+evaluation matrix since $T_k$ has degree $k$ with nonzero leading
+coefficient. The sampled values therefore recover the cosine expansion.
+\end{proof}
+
+For holmium this gives 133 settings with $h=1/8$. The matrix for the
+78 original unknowns has 78 independent rows among them. This existence
+statement says little about the errors in a reconstruction.
+
+An immediate consequence also applies when the complementary curves
+have already been measured. We can approach the best possible extra
+reading using a resonant pulse alone.
+
+\begin{cor}
+For $F=11$ the closure of the range of $Q_H(w(s))$ for $s\ge0$ is
+$[-9/4,3]$. Except at a discrete set of pulse areas, a single additional
+quadratic reading removes the ambiguity of the sweeps.
+\end{cor}
+\begin{proof}
+By the continuous form of Kronecker's approximation theorem the phases
+$(s\omega_i)_{i<11}$ are dense modulo $2\pi$ in the 11-dimensional torus.
+Indeed every nonconstant Fourier character averages to zero along this ray,
+since its frequency is a nonzero integer combination of the $\omega_i$.
+Approximation by trigonometric polynomials gives the same averaging
+assertion for continuous functions of mean zero and hence density.
+
+The retention vectors are therefore dense on the face $x_{11}=1$.
+This face contains the minimizing profile of Section 6 and the complement
+of the maximizing one. The range assertion follows by continuity and
+connectedness. The function is real analytic and not identically zero,
+so its zeros are isolated.
+\end{proof}
+
+Here is a short part of this signal. The vertical scale gives the
+difference between the quadratic readings for $H^+$ and $H^-$,
+in the units of their individual nonzero entries.
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1.13cm,font=\small]
+\foreach \y in {-1,0,1,1.6}{
+ \draw[black!14] (0,\y)--(12,\y);
+ \node[left] at (0,\y) {$\y$};}
+\draw[black!45] (0,0)--(12,0);
+\foreach \x in {0,2,4,6,8,10,12}{
+ \draw[black!30] (\x,-1.42)--(\x,-1.32);
+ \node[below] at (\x,-1.42) {$\x$};}
+\node[right] at (12,-1.42) {$s$};
+\draw[sea,thick,line join=round] plot coordinates {
+(0,0.00000) (0.025,0.00000) (0.05,0.00000) (0.075,0.00000) (0.1,0.00001)
+(0.125,0.00005) (0.15,0.00021) (0.175,0.00066) (0.2,0.00175) (0.225,0.00399)
+(0.25,0.00811) (0.275,0.01501) (0.3,0.02557) (0.325,0.04054) (0.35,0.06024)
+(0.375,0.08442) (0.4,0.11207) (0.425,0.14145) (0.45,0.17024) (0.475,0.19587)
+(0.5,0.21596) (0.525,0.22884) (0.55,0.23400) (0.575,0.23230) (0.6,0.22607)
+(0.625,0.21878) (0.65,0.21450) (0.675,0.21716) (0.7,0.22974) (0.725,0.25356)
+(0.75,0.28788) (0.775,0.32974) (0.8,0.37438) (0.825,0.41588) (0.85,0.44820)
+(0.875,0.46620) (0.9,0.46660) (0.925,0.44866) (0.95,0.41439) (0.975,0.36831)
+(1,0.31671) (1.025,0.26667) (1.05,0.22480) (1.075,0.19620) (1.1,0.18351)
+(1.125,0.18651) (1.15,0.20213) (1.175,0.22497) (1.2,0.24824) (1.225,0.26492)
+(1.25,0.26904) (1.275,0.25678) (1.3,0.22732) (1.325,0.18328) (1.35,0.13055)
+(1.375,0.07777) (1.4,0.03520) (1.425,0.01332) (1.45,0.02130) (1.475,0.06542)
+(1.5,0.14776) (1.525,0.26545) (1.55,0.41041) (1.575,0.56997) (1.6,0.72819)
+(1.625,0.86781) (1.65,0.97273) (1.675,1.03047) (1.7,1.03443) (1.725,0.98544)
+(1.75,0.89228) (1.775,0.77090) (1.8,0.64250) (1.825,0.53045) (1.85,0.45659)
+(1.875,0.43747) (1.9,0.48118) (1.925,0.58531) (1.95,0.73666) (1.975,0.91271)
+(2,1.08488) (2.025,1.22301) (2.05,1.30052) (2.075,1.29908) (2.1,1.21230)
+(2.125,1.04733) (2.15,0.82428) (2.175,0.57319) (2.2,0.32921) (2.225,0.12658)
+(2.25,-0.00739) (2.275,-0.05733) (2.3,-0.02279) (2.325,0.08139) (2.35,0.22751)
+(2.375,0.37987) (2.4,0.50130) (2.425,0.56005) (2.45,0.53595) (2.475,0.42458)
+(2.5,0.23854) (2.525,0.00571) (2.55,-0.23549) (2.575,-0.44289) (2.6,-0.57818)
+(2.625,-0.61412) (2.65,-0.53974) (2.675,-0.36279) (2.7,-0.10878) (2.725,0.18327)
+(2.75,0.46747) (2.775,0.69913) (2.8,0.84254) (2.825,0.87720) (2.85,0.80130)
+(2.875,0.63177) (2.9,0.40095) (2.925,0.15048) (2.95,-0.07632) (2.975,-0.24228)
+(3,-0.32291) (3.025,-0.31027) (3.05,-0.21377) (3.075,-0.05756) (3.1,0.12472)
+(3.125,0.29684) (3.15,0.42714) (3.175,0.49443) (3.2,0.49159) (3.225,0.42620)
+(3.25,0.31816) (3.275,0.19477) (3.3,0.08459) (3.325,0.01112) (3.35,-0.01209)
+(3.375,0.01585) (3.4,0.08335) (3.425,0.16923) (3.45,0.24771) (3.475,0.29434)
+(3.5,0.29158) (3.525,0.23289) (3.55,0.12436) (3.575,-0.01641) (3.6,-0.16385)
+(3.625,-0.28981) (3.65,-0.36942) (3.675,-0.38626) (3.7,-0.33582) (3.725,-0.22636)
+(3.75,-0.07723) (3.775,0.08511) (3.8,0.23244) (3.825,0.34032) (3.85,0.39273)
+(3.875,0.38474) (3.9,0.32290) (3.925,0.22315) (3.95,0.10696) (3.975,-0.00352)
+(4,-0.09017) (4.025,-0.14245) (4.05,-0.15915) (4.075,-0.14797) (4.1,-0.12319)
+(4.125,-0.10201) (4.15,-0.10039) (4.175,-0.12944) (4.2,-0.19297) (4.225,-0.28677)
+(4.25,-0.39966) (4.275,-0.51594) (4.3,-0.61865) (4.325,-0.69288) (4.35,-0.72845)
+(4.375,-0.72141) (4.4,-0.67421) (4.425,-0.59464) (4.45,-0.49395) (4.475,-0.38468)
+(4.5,-0.27861) (4.525,-0.18543) (4.55,-0.11210) (4.575,-0.06291) (4.6,-0.04008)
+(4.625,-0.04431) (4.65,-0.07515) (4.675,-0.13103) (4.7,-0.20868) (4.725,-0.30254)
+(4.75,-0.40413) (4.775,-0.50206) (4.8,-0.58272) (4.825,-0.63187) (4.85,-0.63697)
+(4.875,-0.58970) (4.9,-0.48826) (4.925,-0.33869) (4.95,-0.15495) (4.975,0.04266)
+(5,0.23039) (5.025,0.38499) (5.05,0.48771) (5.075,0.52774) (5.1,0.50425)
+(5.125,0.42654) (5.15,0.31223) (5.175,0.18383) (5.2,0.06434) (5.225,-0.02714)
+(5.25,-0.07897) (5.275,-0.08875) (5.3,-0.06316) (5.325,-0.01585) (5.35,0.03628)
+(5.375,0.07726) (5.4,0.09600) (5.425,0.08896) (5.45,0.06099) (5.475,0.02411)
+(5.5,-0.00541) (5.525,-0.01111) (5.55,0.01952) (5.575,0.09165) (5.6,0.20146)
+(5.625,0.33635) (5.65,0.47722) (5.675,0.60226) (5.7,0.69138) (5.725,0.73033)
+(5.75,0.71367) (5.775,0.64581) (5.8,0.54005) (5.825,0.41575) (5.85,0.29427)
+(5.875,0.19457) (5.9,0.12949) (5.925,0.10337) (5.95,0.11166) (5.975,0.14243)
+(6,0.17949) (6.025,0.20644) (6.05,0.21064) (6.075,0.18639) (6.1,0.13642)
+(6.125,0.07152) (6.15,0.00836) (6.175,-0.03419) (6.2,-0.03933) (6.225,0.00372)
+(6.25,0.09664) (6.275,0.23090) (6.3,0.38844) (6.325,0.54434) (6.35,0.67100)
+(6.375,0.74287) (6.4,0.74119) (6.425,0.65764) (6.45,0.49629) (6.475,0.27365)
+(6.5,0.01649) (6.525,-0.24197) (6.55,-0.46699) (6.575,-0.62762) (6.6,-0.70142)
+(6.625,-0.67795) (6.65,-0.56043) (6.675,-0.36532) (6.7,-0.11991) (6.725,0.14169)
+(6.75,0.38357) (6.775,0.57318) (6.8,0.68598) (6.825,0.70872) (6.85,0.64098)
+(6.875,0.49476) (6.9,0.29214) (6.925,0.06153) (6.95,-0.16691) (6.975,-0.36591)
+(7,-0.51508) (7.025,-0.60358) (7.05,-0.63104) (7.075,-0.60681) (7.1,-0.54749)
+(7.125,-0.47348) (7.15,-0.40495) (7.175,-0.35817) (7.2,-0.34272) (7.225,-0.35999)
+(7.25,-0.40334) (7.275,-0.45972) (7.3,-0.51236) (7.325,-0.54414) (7.35,-0.54091)
+(7.375,-0.49413) (7.4,-0.40249) (7.425,-0.27217) (7.45,-0.11585) (7.475,0.04946)
+(7.5,0.20514) (7.525,0.33387) (7.55,0.42219) (7.575,0.46225) (7.6,0.45267)
+(7.625,0.39827) (7.65,0.30893) (7.675,0.19788) (7.7,0.07963) (7.725,-0.03184)
+(7.75,-0.12473) (7.775,-0.19028) (7.8,-0.22318) (7.825,-0.22141) (7.85,-0.18574)
+(7.875,-0.11909) (7.9,-0.02598) (7.925,0.08780) (7.95,0.21529) (7.975,0.34823)
+(8,0.47695) (8.025,0.59034) (8.05,0.67626) (8.075,0.72238) (8.1,0.71760)
+(8.125,0.65383) (8.15,0.52792) (8.175,0.34342) (8.2,0.11162) (8.225,-0.14840)
+(8.25,-0.41103) (8.275,-0.64668) (8.3,-0.82553) (8.325,-0.92185) (8.35,-0.91836)
+(8.375,-0.80972) (8.4,-0.60449) (8.425,-0.32495) (8.45,-0.00457) (8.475,0.31659)
+(8.5,0.59813) (8.525,0.80586) (8.55,0.91787) (8.575,0.92860) (8.6,0.85016)
+(8.625,0.71048) (8.65,0.54834) (8.675,0.40615) (8.7,0.32173) (8.725,0.32065)
+(8.75,0.41079) (8.775,0.58017) (8.8,0.79881) (8.825,1.02434) (8.85,1.21036)
+(8.875,1.31610) (8.9,1.31517) (8.925,1.20185) (8.95,0.99324) (8.975,0.72683)
+(9,0.45369) (9.025,0.22861) (9.05,0.09913) (9.075,0.09562) (9.1,0.22462)
+(9.125,0.46674) (9.15,0.77986) (9.175,1.10689) (9.2,1.38668) (9.225,1.56582)
+(9.25,1.60887) (9.275,1.50502) (9.3,1.26967) (9.325,0.94077) (9.35,0.57070)
+(9.375,0.21542) (9.4,-0.07666) (9.425,-0.27374) (9.45,-0.36578) (9.475,-0.36470)
+(9.5,-0.29967) (9.525,-0.20891) (9.55,-0.12976) (9.575,-0.08957) (9.6,-0.09940)
+(9.625,-0.15207) (9.65,-0.22485) (9.675,-0.28624) (9.7,-0.30493) (9.725,-0.25899)
+(9.75,-0.14277) (9.775,0.03002) (9.8,0.22806) (9.825,0.40864) (9.85,0.52697)
+(9.875,0.54649) (9.9,0.44778) (9.925,0.23396) (9.95,-0.06877) (9.975,-0.41563)
+(10,-0.75198) (10.025,-1.02427) (10.05,-1.19093) (10.075,-1.23067) (10.1,-1.14645)
+(10.125,-0.96427) (10.15,-0.72702) (10.175,-0.48489) (10.2,-0.28441) (10.225,-0.15872)
+(10.25,-0.12107) (10.275,-0.16301) (10.3,-0.25757) (10.325,-0.36658) (10.35,-0.45039)
+(10.375,-0.47765) (10.4,-0.43293) (10.425,-0.32049) (10.45,-0.16330) (10.475,0.00236)
+(10.5,0.13544) (10.525,0.19975) (10.55,0.17254) (10.575,0.05003) (10.6,-0.15131)
+(10.625,-0.39801) (10.65,-0.64661) (10.675,-0.85267) (10.7,-0.98001) (10.725,-1.00786)
+(10.75,-0.93461) (10.775,-0.77734) (10.8,-0.56735) (10.825,-0.34297) (10.85,-0.14116)
+(10.875,0.00998) (10.9,0.09632) (10.925,0.11930) (10.95,0.09379) (10.975,0.04303)
+(11,-0.00815) (11.025,-0.04008) (11.05,-0.04328) (11.075,-0.02074) (11.1,0.01322)
+(11.125,0.03710) (11.15,0.02836) (11.175,-0.03001) (11.2,-0.14396) (11.225,-0.30545)
+(11.25,-0.49265) (11.275,-0.67357) (11.3,-0.81213) (11.325,-0.87558) (11.35,-0.84152)
+(11.375,-0.70309) (11.4,-0.47108) (11.425,-0.17258) (11.45,0.15363) (11.475,0.46405)
+(11.5,0.71822) (11.525,0.88588) (11.55,0.95201) (11.575,0.91869) (11.6,0.80373)
+(11.625,0.63621) (11.65,0.45016) (11.675,0.27752) (11.7,0.14213) (11.725,0.05569)
+(11.75,0.01665) (11.775,0.01203) (11.8,0.02172) (11.825,0.02418) (11.85,0.00219)
+(11.875,-0.05251) (11.9,-0.13691) (11.925,-0.23710) (11.95,-0.33136) (11.975,-0.39521)
+(12,-0.40726)
+};
+\fill[rust] (9.25,1.6088693) circle (2.1pt);
+\node[rust,above left] at (9.25,1.6088693) {$s=37/4$};
+\end{tikzpicture}
+\end{center}
+For example, the pulse at $s=37/4$ gives $Q_H(w(s))$ between $1.60886$
+and $1.60888$. This is the largest absolute response on the 384 point
+grid used below. The upper endpoint 3 in the corollary has no associated
+bound on waiting time.
+
+To quantify the stability, give the data the root mean square norm
+and the unordered coefficients the usual Euclidean norm. For $N$ samples
+write
+\[
+ M_{k,(i,j)}=w_i(k/8)w_j(k/8),\qquad 0\le k<N,\quad 0\le i\le j\le11 .
+\]
+The inverse norm for least squares is the reciprocal of the smallest
+singular value of $M/\sqrt N$. The following are numerical values rounded
+to 2 decimal places, computed with the original quadratic columns.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$N$&133&192&256&320&384&512\\
+\midrule
+Inverse norm&2210.71&123.05&78.02&34.91&26.62&25.19\\
+\bottomrule
+\end{tabular}
+\end{center}
+The improvement comes with an increase of the longest pulse duration.
+The step matters too. Using 340 equally spaced points on $[0,383/8]$,
+including both endpoints, gives a numerical inverse norm of $26.02$.
+Here the step is $383/(8\cdot339)$, so the grid has changed.
+We give an integer certificate for one of the bounds so the conclusion
+does not depend on floating point singular values.
+
+\begin{thm}
+For $N=384$ and the resonant holmium pulse, least squares applied to
+$Q_W(w(k/8))$ has Euclidean error at most $27\varepsilon$ in the $78$
+weights for root mean square data error at most $\varepsilon$.
+\end{thm}
+\begin{proof}
+The following finite calculation is implemented in \texttt{pulse.py}.
+All rounding in the certificate is to the nearest integer multiple of
+the stated mesh. For each angle $t=k\sqrt{121-i^2}/8$ divide by $1024$.
+The reduced angle is less than one, and its square is rational. Evaluate
+the Taylor polynomial of cosine through degree 24 exactly at this
+angle, round to mesh $2^{-80}$ and clip to $[-1,1]$. Apply $y\mapsto
+2y^2-1$ ten times with the same rounding and clipping.
+The errors are bounded by
+\[
+ e_0=1/26!+2^{-81},\qquad e_{j+1}=4e_j+2^{-81},
+ \qquad e_{10}<5.81\times10^{-19}.
+\]
+Indeed the map has Lipschitz constant 4 on the interval and clipping
+cannot increase the error. Make the retention probabilities from these
+cosines, multiply them in pairs and round the products to mesh $2^{-40}$.
+Writing the resulting matrix as $B/2^{40}$ gives entrywise error at
+most $\delta=e_{10}+2^{-41}<10^{-12}$.
+
+For clarity the integer test is given here in full algorithmic form.
+Start with
+\[
+ G=269^2 B^tB-100\cdot384\cdot2^{80}I_{78},\qquad d=1.
+\]
+For each successive index $k=1,\ldots,78$, record $p=G_{kk}$, replace
+the trailing block simultaneously by
+\[
+ G_{ij}\ \longleftarrow\ (pG_{ij}-G_{ik}G_{kj})/d\qquad(i,j>k)
+\]
+and set $d=p$. The calculation gives 78 positive pivots and no remainder
+in any division. These pivots are the leading principal minors by the
+determinant identity for fraction-free elimination. Thus $G$ is positive
+definite.
+
+The normalized operator error is bounded by the normalized Frobenius
+error $\sqrt{78}\delta$. We conclude that
+\[
+ \sigma_{\min}(M/\sqrt{384})\ge
+ \sigma_{\min}(B/(2^{40}\sqrt{384}))-\sqrt{78}\delta
+ >10/269-9\delta>1/27 .
+\]
+This gives the claimed least squares bound. The evaluation of $Q_H$
+above uses the same cosine bounds before the final product rounding,
+with error at most $14e_{10}$.
+\end{proof}
+
+If both raw readings used for $Q$ have root mean square errors at most
+$\eta$, their combination can have error $6\eta$. In addition, suppose
+every implemented retention probability for the quadratic measurements
+differs from its prescribed value by at most $\xi$. Then
+$|x_ix_j-y_iy_j|\le2\xi$ on the cube. For physical weights the quadratic
+data error due to this common profile error is at most
+$2\xi\sum_{i\le j}W_{ij}$. This estimate presumes the half-strength arm
+really scales the implemented probabilities by $1/2$. Differential
+errors in this arm can reintroduce the one-body signal.
+
+The favorable arithmetic of the resonant pulse can fail for other spins.
+For $F=8$, the frequencies at $i=2,7$ are $\sqrt{60},\sqrt{15}$.
+The identity $c_2c_8=2c_7^2-c_8^2$ then gives a kernel vector. A change
+of carrier frequency gives a general way of avoiding these coincidences.
+
+\begin{prop}
+Let $F\ge1$ and apply a rectangular pulse with constant detuning
+$\Delta$ such that $\rho=(\Delta/\Omega)^2$ is irrational and
+$\rho>F^2$. The full curve of quadratic readings determines every pair
+weight for this spin.
+\end{prop}
+\begin{proof}
+The square of the matrix $2H_i/\hbar$ is $(\Delta^2+\Omega^2D_i)I$.
+Thus the retention probability is
+\[
+ w_i(s)=1-\frac{D_i}{2(D_i+\rho)}
+              (1-\cos(s\sqrt{D_i+\rho})).
+\]
+Again $w_F=1$ and the change to cosines and a constant is invertible.
+The nonconstant frequencies lie between $\sqrt\rho$ and $\sqrt{2\rho}$.
+Their positive differences, the frequencies themselves and their sums
+lie in disjoint intervals.
+
+For $a,b$ chosen from the positive $D_i$, put
+$u=(\sqrt{a+\rho}+\sqrt{b+\rho})^2$. Then
+\[
+ u^2-2(a+b+2\rho)u+(a-b)^2=0.
+\]
+If another pair gives the same $u$ with a different value of $a+b$,
+subtraction forces $u$ to be rational, and then $\rho$ to be rational
+since $u>0$. With the same $a+b$ we get the same $(a-b)^2$, hence the
+same unordered pair. Thus each sum picks out its product as before.
+\end{proof}
+
+The detuned result concerns exact data over an unrestricted interval.
+Large detuning reduces the contrast, particularly close to the stretched
+class. The resonant design for holmium has the advantage that all
+moving coordinates have full contrast.
+
+
+\section{Length and number of pulses}
+
+The last pulse of the uniform design in Section 7 has area $383/8$.
+If coherence is lost before that pulse ends, can we recover the same
+stability by redistributing the readings over a shorter interval? We
+allow arbitrary weights on the pulse areas. The quantity to minimize is
+the duration of the longest pulse, at fixed $\Omega$.
+
+Put $w_i(s)=(1+\cos(s\sqrt{121-i^2}))/2$ and let $f(s)$ be the real
+column with entries $w_i(s)w_j(s)$ in lexicographic order, $0\le i\le
+j\le11$. Thus $Q_W(w(s))=f(s)^tW$ when $W$ is written as a column of
+78 entries. The coordinate corresponding to $(11,11)$ is identically one.
+
+\begin{defn}
+A design on $[0,S]$ is a probability measure $\nu$ on this interval.
+Its inverse norm is the least $K$ such that
+\[
+ \|W\|_2\le K\left(\int_0^S |f(s)^tW|^2\,d\nu(s)\right)^{1/2}
+\]
+for every real table $W$, with value $+\infty$ when no such $K$ exists.
+We denote by $S_*$ the infimum of $S$ for which a design with inverse
+norm at most $27$ exists.
+\end{defn}
+
+For a discrete design the integral is a weighted mean of squares.
+Rational weights can be implemented in the mathematical model by
+repeating settings with the corresponding frequencies. The bound on
+the inverse norm is exactly the least squares error guarantee of
+Section 7 with this data norm.
+
+To absorb the target constant, put $a(s)=27f(s)$ and set
+\[
+ G(\nu)=\int a(s)a(s)^t\,d\nu(s).
+\]
+Our condition is $G(\nu)\succeq I_{78}$, where $\succeq$ denotes the
+order on real symmetric matrices. For a fixed interval, maximizing the
+smallest eigenvalue of $G$ is the classical $E$-optimal design problem,
+see Pukelsheim \cite{Puk}. For Fourier regression on a partial circle,
+Dette and Melas \cite{DM} study $E$-optimality, and Dette, Melas and
+Pepelyshev \cite{DMP} study $D$-optimality as the arc length varies.
+Here we have products of cosines with incommensurable frequencies, and
+we prescribe an eigenvalue bound while varying the interval.
+
+\begin{thm}
+The infimum $S_*$ is attained. All designs attaining it are supported on
+a common finite set, and each assigns strictly positive mass to $S_*$.
+\end{thm}
+\begin{proof}
+The design of Section 7 gives $S_*\le383/8$. Take a sequence of
+feasible designs with upper endpoints tending down to $S_*$, all in
+a common compact interval. Pass to a weakly convergent subsequence.
+The limit is supported on $[0,S_*]$ and is feasible by continuity of
+the entries of $G$. In particular $S_*>0$, since one reading gives
+a matrix of rank one.
+
+Consider the compact convex set of all $G(\nu)$ on $[0,S_*]$. It is
+disjoint from the open convex set of matrices strictly greater than
+$I$. Indeed if $G(\nu)\succ I$, the change $s\mapsto(1-\varepsilon)s$
+would preserve feasibility for small $\varepsilon>0$, contradicting
+minimality. Separation gives a nonzero real symmetric $Z$ with
+\[
+ \sup_\nu {\rm Tr}(ZG(\nu))\le\inf_{Y\succ I}{\rm Tr}(ZY).
+\]
+Necessarily $Z\succeq0$, since otherwise the right side is unbounded
+below. Normalize $\mathrm{Tr}(Z)=1$. Taking point masses we get
+\[
+ a(s)^tZa(s)\le1\qquad(0\le s\le S_*).
+\]
+For every feasible $\nu$ on this interval the integral of the left
+side is at least one. Hence $\nu$ is supported on the equality set.
+
+We claim that this set is finite. Otherwise analyticity gives
+$a(s)^tZa(s)=1$ on the whole real line. Write $Z=VV^t$. By the density
+argument of Section 7, the polynomial $\|V^ta\|^2$ in $w_0,\ldots,w_{10}$,
+with $w_{11}=1$, is identically one on the cube, hence on $\mathbb R^{11}$.
+Each component of $V^ta$ is then a bounded real polynomial, hence
+constant. The 78 entries of $a$ are 27 times distinct monomials of
+degrees 0, 1 and 2. Thus only the row of $V$ corresponding to $(11,11)$
+can be nonzero. Its squared norm is $\mathrm{Tr}(Z)=1$, so the polynomial
+would equal $27^2$, a contradiction.
+
+Every feasible design on the shortest interval is therefore supported
+on this finite equality set. If it gave zero mass to $S_*$, its largest
+support point would be strictly smaller than $S_*$.
+\end{proof}
+
+The proof explains how to exclude an entire interval. Given a real
+matrix $V$ with 78 rows, put
+\[
+ H_V(s)=\|V^t a(s)\|_2^2,\qquad T_V={\rm Tr}(V^tV).
+\]
+If $H_V(s)<T_V$ on $[0,L]$, every design there gives
+\[
+ {\rm Tr}(V^tG(\nu)V)=\int H_V(s)\,d\nu(s)<T_V,
+\]
+which contradicts $G(\nu)\succeq I$. A bound at finitely many test
+points alone would leave open the possibility of a design concentrated
+between these points.
+
+\begin{thm}
+The least endpoint for the resonant holmium design with inverse norm at
+most $27$ satisfies
+\[
+ \boxed{\quad 37.123451432<S_*<37.123451433 .\quad}
+\]
+At the upper endpoint of this enclosure a design with $195$ distinct
+areas has inverse norm strictly less than $27$.
+\end{thm}
+\begin{proof}
+Denote the displayed lower and upper numbers by $L$ and $U$. The proof
+uses 2 rational tables. In \texttt{design.csv} the columns are the pulse
+areas and probabilities multiplied by $10^{14}$ and $10^{18}$,
+respectively. The file \texttt{dual.csv} gives the entries of a real
+$78$ by $7$ matrix $V$ multiplied by $10^{18}$, with rows in the pair
+order above. The calculation in \texttt{verify.py} uses only integer and
+rational operations. We give the details, including the passage from
+finitely many calculations to the entire interval.
+
+
+\smallskip
+\noindent\textit{Trigonometric evaluation.}
+For $d=121-i^2$ put $c(s)=\cos(s\sqrt d)$ and $v(s)=c'(s)$.
+At $s/1024$ the angle has absolute value below one. Compute the Taylor
+polynomials in the area variable for $c,v$ of degrees 40 and 39. All
+coefficients are rational since each pair of square roots contributes
+$d$. Round to mesh $2^{-150}$. Both errors are bounded by
+$11/41!+2^{-151}<10^{-39}$. Double the argument 10 times using
+\[
+ (c,v)\longmapsto(2c^2-1,2cv)
+\]
+with the same rounding. On $|c|\le2$, $|v|\le12$ this map is
+30-Lipschitz in the maximum norm. The true values satisfy $|c|\le1$,
+$|v|\le11$. Hence the recursion $e\mapsto30e+2^{-151}$ keeps the
+approximations in the box and gives final error below $\delta=10^{-23}$.
+
+\smallskip
+\noindent\textit{Upper bound.}
+The 195 distinct areas lie in $[0,U]$ with largest area $U$, and the
+probabilities are positive and sum to one. Round the computed entries of
+$a$ at each node to mesh $2^{-60}$. Their errors are at most
+$2^{-61}+54\delta<10^{-18}$. Form $\widetilde G$ with these rounded
+columns and the exact probabilities. The integer matrix
+\[
+ 10^{11}2^{120}10^{18}
+     \left(\widetilde G-(1+10^{-11})I\right)
+\]
+has 78 positive leading principal minors, by the fraction-free
+elimination described in Section 7. Since each entry of $a$ has absolute
+value at most 27, the operator error is at most
+$78\cdot55\cdot10^{-18}<10^{-11}$. Thus $G\succ I$. By continuity
+the last pulse can be shortened slightly, giving $S_*<U$.
+
+\smallskip
+\noindent\textit{Lower bound.}
+Write $H=H_V$ and $T=T_V$, with $1<T<2$ by integer addition.
+Cover $[0,L]$ by 594 intervals of radius $1/32$, beginning at zero,
+shifting the last interval to end at $L$. Expand $H$ at each center
+through degree 22. Each term in $H$ involves 4 factors $w_i$. By
+$|w_i^{(k)}|\le11^k$, the product rule and Cauchy--Schwarz,
+\[
+ \sum_\ell\left(\sum_j |V_{j\ell}|\right)^2\le78T,\qquad
+ |H^{(k)}|\le 27^2\cdot78T\cdot44^k .
+\]
+Thus the Taylor remainder is at most
+$120000(44/32)^{23}/23!<8\cdot10^{-15}$.
+
+Compute derivatives at the centers using $c^{(k+2)}=-dc^{(k)}$.
+Each $w_i^{(k)}$ has error at most $\delta\,11^k$. Expanding the
+product of 4 perturbed factors gives the preceding derivative bound
+times $(1+\delta)^4-1\le5\delta$ for the error. After summing the
+Taylor terms the rounding error is at most
+$120000\cdot5\delta e^{44/32}<10^{-15}$.
+
+For the resulting polynomial $P$, we check positivity of
+$T-10^{-10}-P$ throughout each interval. Map the interval to $0\le y\le1$,
+so the displacement from its center is $(2y-1)/32$. The coefficient
+of $\binom ni y^i(1-y)^{n-i}$ in the Bernstein expansion of $(2y-1)^k$
+at degree $n=22$ is
+\[
+ \binom ni^{-1}\sum_j(-1)^{k-j}\binom kj\binom{n-k}{i-j}.
+\]
+Indeed expand $(y-(1-y))^k(y+(1-y))^{n-k}$ and collect powers of
+$y$ and $1-y$. The basis functions are positive or zero and sum to one.
+
+If all coefficients are strictly positive the interval passes. Otherwise
+bisect it. Starting with the list of coefficients, repeatedly replace
+neighboring entries by their averages, shortening the list by one.
+The first entries of the successive lists give the coefficients for
+the left half. The last entries in reverse order give those for the
+right half, by the binomial formula. This is the de Casteljau subdivision
+at the midpoint. The calculation terminates with 3056 intervals, all
+passing, at depth at most 14. Consequently
+\[
+ H(s)\le P(s)+9\cdot10^{-15}<T\qquad(0\le s\le L).
+\]
+This excludes every design on $[0,L]$, proving $S_*>L$.
+\end{proof}
+
+The following picture gives the 195 probabilities at their respective
+areas. The last pulse is indicated in orange. Its duration is about
+$22.46\%$ shorter than the last pulse of the uniform grid.
+\begin{center}
+\begin{tikzpicture}[x=.332cm,y=.73cm,font=\small]
+\foreach \p in {0,1,2,3}{
+\draw[black!14] (0,\p)--(37.13,\p);
+\node[left] at (0,\p) {\p\%};}
+\foreach \x in {0,5,10,15,20,25,30,35}{\node[below] at (\x,0){\x};}
+\draw[black!50] (0,0)--(37.13,0);
+\node[below right] at (37.13,0) {$s$};
+\draw[sea,line width=.9pt]
+(0.000000,0)--(0.000000,0.870220)
+(0.148122,0)--(0.148122,3.172232)
+(0.297804,0)--(0.297804,0.238933)
+(0.425338,0)--(0.425338,1.609561)
+(0.586431,0)--(0.586431,0.482967)
+(0.713864,0)--(0.713864,0.927997)
+(0.885539,0)--(0.885539,0.431379)
+(0.996888,0)--(0.996888,0.682217)
+(1.166304,0)--(1.166304,0.011063)
+(1.290581,0)--(1.290581,0.739861)
+(1.456930,0)--(1.456930,0.047767)
+(1.577138,0)--(1.577138,1.094403)
+(1.742219,0)--(1.742219,0.240231)
+(1.866493,0)--(1.866493,1.588227)
+(2.027255,0)--(2.027255,0.179009)
+(2.151371,0)--(2.151371,1.384705)
+(2.576475,0)--(2.576475,0.315645)
+(2.719867,0)--(2.719867,0.067180)
+(2.890182,0)--(2.890182,0.207582)
+(3.023993,0)--(3.023993,0.229414)
+(3.305303,0)--(3.305303,0.949145)
+(3.504092,0)--(3.504092,0.050635)
+(3.597217,0)--(3.597217,0.173528)
+(3.789248,0)--(3.789248,0.092305)
+(3.866849,0)--(3.866849,0.373698)
+(3.989956,0)--(3.989956,0.104620)
+(4.165734,0)--(4.165734,0.469903)
+(4.232628,0)--(4.232628,0.238989)
+(4.439043,0)--(4.439043,0.570913)
+(4.565809,0)--(4.565809,0.338345)
+(4.738430,0)--(4.738430,0.761088)
+(4.851776,0)--(4.851776,0.371497)
+(4.988885,0)--(4.988885,0.594696)
+(5.164696,0)--(5.164696,0.625765)
+(5.274681,0)--(5.274681,1.002920)
+(5.431320,0)--(5.431320,0.165538)
+(5.557812,0)--(5.557812,0.815787)
+(5.709541,0)--(5.709541,1.139902)
+(5.866687,0)--(5.866687,0.886033)
+(6.020087,0)--(6.020087,0.675770)
+(6.117865,0)--(6.117865,0.639690)
+(6.290708,0)--(6.290708,0.338648)
+(6.330709,0)--(6.330709,0.148913)
+(6.555468,0)--(6.555468,0.085367)
+(6.834846,0)--(6.834846,0.294725)
+(7.404068,0)--(7.404068,0.054750)
+(7.567696,0)--(7.567696,0.117773)
+(7.850694,0)--(7.850694,0.514936)
+(7.986067,0)--(7.986067,0.079744)
+(8.142668,0)--(8.142668,0.076267)
+(8.435433,0)--(8.435433,0.277518)
+(8.579976,0)--(8.579976,0.361554)
+(8.728307,0)--(8.728307,0.655218)
+(8.866236,0)--(8.866236,0.274640)
+(9.174599,0)--(9.174599,0.182932)
+(9.333829,0)--(9.333829,0.351978)
+(9.613743,0)--(9.613743,0.512157)
+(9.880560,0)--(9.880560,0.048758)
+(10.005357,0)--(10.005357,0.159289)
+(10.149707,0)--(10.149707,1.481637)
+(10.312251,0)--(10.312251,0.122595)
+(10.462783,0)--(10.462783,0.083068)
+(10.604761,0)--(10.604761,0.473618)
+(10.743102,0)--(10.743102,0.067566)
+(10.891029,0)--(10.891029,0.402916)
+(11.022797,0)--(11.022797,0.349053)
+(11.155144,0)--(11.155144,0.229870)
+(11.321559,0)--(11.321559,0.399889)
+(11.829209,0)--(11.829209,0.403202)
+(12.118668,0)--(12.118668,1.245656)
+(12.415594,0)--(12.415594,0.312018)
+(12.714243,0)--(12.714243,1.863618)
+(12.866987,0)--(12.866987,0.024927)
+(13.025007,0)--(13.025007,1.241427)
+(13.313683,0)--(13.313683,0.048477)
+(13.589677,0)--(13.589677,0.558040)
+(13.748868,0)--(13.748868,0.294339)
+(14.197572,0)--(14.197572,0.777605)
+(14.504541,0)--(14.504541,1.131547)
+(14.580617,0)--(14.580617,0.201517)
+(14.790123,0)--(14.790123,0.704800)
+(14.888163,0)--(14.888163,0.300828)
+(15.042671,0)--(15.042671,0.305167)
+(15.192390,0)--(15.192390,0.039112)
+(15.330095,0)--(15.330095,0.653571)
+(15.624353,0)--(15.624353,1.307545)
+(15.921718,0)--(15.921718,0.939981)
+(16.207609,0)--(16.207609,0.318248)
+(16.343912,0)--(16.343912,0.238982)
+(16.494589,0)--(16.494589,0.333349)
+(16.643250,0)--(16.643250,0.227242)
+(16.786483,0)--(16.786483,0.786095)
+(16.932549,0)--(16.932549,1.002931)
+(17.079597,0)--(17.079597,0.069647)
+(17.372039,0)--(17.372039,0.108110)
+(17.521465,0)--(17.521465,0.021760)
+(17.657016,0)--(17.657016,0.807545)
+(17.804535,0)--(17.804535,0.577258)
+(17.939356,0)--(17.939356,0.428428)
+(18.090276,0)--(18.090276,0.513375)
+(18.236011,0)--(18.236011,1.254610)
+(18.383850,0)--(18.383850,0.627999)
+(18.530682,0)--(18.530682,0.228404)
+(18.677251,0)--(18.677251,0.776945)
+(18.821193,0)--(18.821193,0.138992)
+(18.971634,0)--(18.971634,1.563179)
+(19.112514,0)--(19.112514,0.088586)
+(19.261175,0)--(19.261175,0.375629)
+(19.531713,0)--(19.531713,0.310436)
+(20.084863,0)--(20.084863,0.674503)
+(20.367168,0)--(20.367168,0.219289)
+(20.661064,0)--(20.661064,0.469037)
+(20.813768,0)--(20.813768,0.012350)
+(20.955076,0)--(20.955076,0.243119)
+(21.240910,0)--(21.240910,0.107750)
+(21.538075,0)--(21.538075,0.351087)
+(21.684484,0)--(21.684484,0.156870)
+(21.831377,0)--(21.831377,0.018117)
+(21.986690,0)--(21.986690,0.022830)
+(22.292734,0)--(22.292734,0.359996)
+(23.185600,0)--(23.185600,0.053677)
+(23.510548,0)--(23.510548,0.737489)
+(23.633281,0)--(23.633281,0.675861)
+(23.921999,0)--(23.921999,0.754599)
+(24.094866,0)--(24.094866,0.194328)
+(24.204354,0)--(24.204354,0.826032)
+(24.369938,0)--(24.369938,0.052954)
+(24.503124,0)--(24.503124,0.049580)
+(24.798348,0)--(24.798348,0.000968)
+(24.969731,0)--(24.969731,0.041647)
+(25.103480,0)--(25.103480,0.341353)
+(25.304043,0)--(25.304043,0.084924)
+(25.381643,0)--(25.381643,0.209767)
+(25.458021,0)--(25.458021,0.171215)
+(25.696648,0)--(25.696648,0.262027)
+(25.922577,0)--(25.922577,0.208318)
+(26.222537,0)--(26.222537,0.025559)
+(26.514534,0)--(26.514534,0.014996)
+(26.648513,0)--(26.648513,0.102346)
+(26.816487,0)--(26.816487,0.348859)
+(26.933377,0)--(26.933377,1.031228)
+(27.100791,0)--(27.100791,0.692494)
+(27.226921,0)--(27.226921,0.382612)
+(27.387721,0)--(27.387721,1.177763)
+(27.516074,0)--(27.516074,1.273564)
+(27.666225,0)--(27.666225,0.633873)
+(27.779050,0)--(27.779050,0.161593)
+(27.948582,0)--(27.948582,0.516685)
+(28.235216,0)--(28.235216,0.333940)
+(28.457688,0)--(28.457688,0.694506)
+(29.225727,0)--(29.225727,0.492870)
+(29.382021,0)--(29.382021,0.315516)
+(30.016633,0)--(30.016633,0.074520)
+(30.265286,0)--(30.265286,0.197923)
+(30.280319,0)--(30.280319,0.232963)
+(30.556728,0)--(30.556728,0.468564)
+(30.819332,0)--(30.819332,0.515920)
+(30.901942,0)--(30.901942,0.301653)
+(31.073670,0)--(31.073670,0.894008)
+(31.170131,0)--(31.170131,0.201789)
+(31.357310,0)--(31.357310,0.581871)
+(31.424499,0)--(31.424499,0.403255)
+(31.634628,0)--(31.634628,0.309580)
+(31.749692,0)--(31.749692,0.240949)
+(31.940847,0)--(31.940847,0.457919)
+(32.019625,0)--(32.019625,0.430188)
+(32.220033,0)--(32.220033,0.166030)
+(32.324967,0)--(32.324967,0.227519)
+(32.519521,0)--(32.519521,0.048609)
+(32.723829,0)--(32.723829,0.425895)
+(33.045787,0)--(33.045787,0.511755)
+(33.331915,0)--(33.331915,0.360453)
+(33.591754,0)--(33.591754,1.094692)
+(33.725430,0)--(33.725430,0.071098)
+(33.893719,0)--(33.893719,0.039372)
+(34.169325,0)--(34.169325,0.321562)
+(34.447363,0)--(34.447363,0.413439)
+(34.592182,0)--(34.592182,0.048845)
+(34.737923,0)--(34.737923,0.591197)
+(34.889095,0)--(34.889095,0.409232)
+(35.167338,0)--(35.167338,0.166457)
+(35.310414,0)--(35.310414,0.986113)
+(35.454749,0)--(35.454749,0.610747)
+(35.602577,0)--(35.602577,1.082597)
+(35.737407,0)--(35.737407,0.263230)
+(35.883682,0)--(35.883682,0.318336)
+(36.025742,0)--(36.025742,2.944446)
+(36.166798,0)--(36.166798,0.925724)
+(36.318232,0)--(36.318232,1.587469)
+(36.439882,0)--(36.439882,1.369713)
+(36.592996,0)--(36.592996,0.869665)
+(36.724142,0)--(36.724142,1.871162)
+(36.868098,0)--(36.868098,1.018238)
+(37.002954,0)--(37.002954,2.050247)
+(37.123451,0)--(37.123451,1.539104)
+;
+\draw[rust,thick] (37.12345,0)--(37.12345,1.5391);
+\end{tikzpicture}
+\end{center}
+Here is the obstruction for the shorter interval. We plot $H_V(s)/T_V$
+near $L$, continuing the function a little beyond $L$ in orange.
+The 7 test directions enter through their sum of squares. A feasible
+design would have to make the average of this curve at least one.
+\begin{center}
+\begin{tikzpicture}[x=10.6cm,y=2.55cm,font=\small]
+\foreach \y in {0,0.5,1}{
+ \draw[black!17] (0,\y)--(1.2,\y);
+ \node[left] at (0,\y) {$\y$};}
+\foreach \x/\lab in {0/36,0.2/36.2,0.4/36.4,0.6/36.6,0.8/36.8,1/37,1.2/37.2}{
+ \node[below] at (\x,0) {$\lab$};}
+\draw[black!60,dashed] (0,1)--(1.2,1);
+\draw[rust!70,densely dotted] (1.12345143,0)--(1.12345143,1.25);
+\node[above,rust] at (1.12345143,1.25) {$L$};
+\node[right] at (1.223,0) {$s$};
+\draw[sea,thick] plot coordinates {
+(0.0000000,0.7671624) (0.0025000,0.8063009) (0.0050000,0.8429055) (0.0075000,0.8765301)
+(0.0100000,0.9067650) (0.0125000,0.9332421) (0.0150000,0.9556389) (0.0175000,0.9736828)
+(0.0200000,0.9871544) (0.0225000,0.9958902) (0.0250000,0.9997844) (0.0275000,0.9987904)
+(0.0300000,0.9929214) (0.0325000,0.9822501) (0.0350000,0.9669081) (0.0375000,0.9470839)
+(0.0400000,0.9230210) (0.0425000,0.8950146) (0.0450000,0.8634084) (0.0475000,0.8285900)
+(0.0500000,0.7909866) (0.0525000,0.7510594) (0.0550000,0.7092982) (0.0575000,0.6662153)
+(0.0600000,0.6223396) (0.0625000,0.5782095) (0.0650000,0.5343669) (0.0675000,0.4913503)
+(0.0700000,0.4496884) (0.0725000,0.4098932) (0.0750000,0.3724544) (0.0775000,0.3378327)
+(0.0800000,0.3064548) (0.0825000,0.2787075) (0.0850000,0.2549336) (0.0875000,0.2354271)
+(0.0900000,0.2204300) (0.0925000,0.2101290) (0.0950000,0.2046534) (0.0975000,0.2040731)
+(0.1000000,0.2083984) (0.1025000,0.2175788) (0.1050000,0.2315045) (0.1075000,0.2500072)
+(0.1100000,0.2728621) (0.1125000,0.2997906) (0.1150000,0.3304639) (0.1175000,0.3645063)
+(0.1200000,0.4015006) (0.1225000,0.4409924) (0.1250000,0.4824957) (0.1275000,0.5254991)
+(0.1300000,0.5694717) (0.1325000,0.6138695) (0.1350000,0.6581422) (0.1375000,0.7017395)
+(0.1400000,0.7441182) (0.1425000,0.7847482) (0.1450000,0.8231195) (0.1475000,0.8587483)
+(0.1500000,0.8911822) (0.1525000,0.9200067) (0.1550000,0.9448495) (0.1575000,0.9653852)
+(0.1600000,0.9813395) (0.1625000,0.9924921) (0.1650000,0.9986799) (0.1675000,0.9997986)
+(0.1700000,0.9958043) (0.1725000,0.9867137) (0.1750000,0.9726044) (0.1775000,0.9536136)
+(0.1800000,0.9299368) (0.1825000,0.9018252) (0.1850000,0.8695830) (0.1875000,0.8335636)
+(0.1900000,0.7941655) (0.1925000,0.7518275) (0.1950000,0.7070234) (0.1975000,0.6602566)
+(0.2000000,0.6120541) (0.2025000,0.5629599) (0.2050000,0.5135288) (0.2075000,0.4643199)
+(0.2100000,0.4158899) (0.2125000,0.3687863) (0.2150000,0.3235415) (0.2175000,0.2806660)
+(0.2200000,0.2406424) (0.2225000,0.2039204) (0.2250000,0.1709109) (0.2275000,0.1419816)
+(0.2300000,0.1174525) (0.2325000,0.0975927) (0.2350000,0.0826171) (0.2375000,0.0726839)
+(0.2400000,0.0678935) (0.2425000,0.0682870) (0.2450000,0.0738461) (0.2475000,0.0844937)
+(0.2500000,0.1000952) (0.2525000,0.1204602) (0.2550000,0.1453448) (0.2575000,0.1744555)
+(0.2600000,0.2074523) (0.2625000,0.2439534) (0.2650000,0.2835400) (0.2675000,0.3257612)
+(0.2700000,0.3701402) (0.2725000,0.4161799) (0.2750000,0.4633688) (0.2775000,0.5111878)
+(0.2800000,0.5591160) (0.2825000,0.6066375) (0.2850000,0.6532473) (0.2875000,0.6984577)
+(0.2900000,0.7418037) (0.2925000,0.7828487) (0.2950000,0.8211901) (0.2975000,0.8564630)
+(0.3000000,0.8883453) (0.3025000,0.9165609) (0.3050000,0.9408827) (0.3075000,0.9611353)
+(0.3100000,0.9771963) (0.3125000,0.9889977) (0.3150000,0.9965264) (0.3175000,0.9998233)
+(0.3200000,0.9989828) (0.3225000,0.9941510) (0.3250000,0.9855232) (0.3275000,0.9733410)
+(0.3300000,0.9578892) (0.3325000,0.9394908) (0.3350000,0.9185035) (0.3375000,0.8953138)
+(0.3400000,0.8703325) (0.3425000,0.8439885) (0.3450000,0.8167232) (0.3475000,0.7889844)
+(0.3500000,0.7612206) (0.3525000,0.7338745) (0.3550000,0.7073774) (0.3575000,0.6821434)
+(0.3600000,0.6585638) (0.3625000,0.6370019) (0.3650000,0.6177882) (0.3675000,0.6012158)
+(0.3700000,0.5875369) (0.3725000,0.5769593) (0.3750000,0.5696431) (0.3775000,0.5656996)
+(0.3800000,0.5651888) (0.3825000,0.5681192) (0.3850000,0.5744474) (0.3875000,0.5840787)
+(0.3900000,0.5968684) (0.3925000,0.6126237) (0.3950000,0.6311059) (0.3975000,0.6520341)
+(0.4000000,0.6750884) (0.4025000,0.6999143) (0.4050000,0.7261275) (0.4075000,0.7533188)
+(0.4100000,0.7810596) (0.4125000,0.8089076) (0.4150000,0.8364128) (0.4175000,0.8631235)
+(0.4200000,0.8885923) (0.4225000,0.9123819) (0.4250000,0.9340719) (0.4275000,0.9532633)
+(0.4300000,0.9695851) (0.4325000,0.9826989) (0.4350000,0.9923038) (0.4375000,0.9981405)
+(0.4400000,0.9999954) (0.4425000,0.9977038) (0.4450000,0.9911521) (0.4475000,0.9802802)
+(0.4500000,0.9650827) (0.4525000,0.9456093) (0.4550000,0.9219648) (0.4575000,0.8943086)
+(0.4600000,0.8628525) (0.4625000,0.8278592) (0.4650000,0.7896392) (0.4675000,0.7485473)
+(0.4700000,0.7049786) (0.4725000,0.6593639) (0.4750000,0.6121647) (0.4775000,0.5638680)
+(0.4800000,0.5149798) (0.4825000,0.4660200) (0.4850000,0.4175152) (0.4875000,0.3699928)
+(0.4900000,0.3239747) (0.4925000,0.2799704) (0.4950000,0.2384711) (0.4975000,0.1999436)
+(0.5000000,0.1648242) (0.5025000,0.1335137) (0.5050000,0.1063719) (0.5075000,0.0837134)
+(0.5100000,0.0658034) (0.5125000,0.0528542) (0.5150000,0.0450227) (0.5175000,0.0424080)
+(0.5200000,0.0450501) (0.5225000,0.0529291) (0.5250000,0.0659655) (0.5275000,0.0840206)
+(0.5300000,0.1068983) (0.5325000,0.1343472) (0.5350000,0.1660635) (0.5375000,0.2016944)
+(0.5400000,0.2408426) (0.5425000,0.2830706) (0.5450000,0.3279060) (0.5475000,0.3748473)
+(0.5500000,0.4233700) (0.5525000,0.4729324) (0.5550000,0.5229826) (0.5575000,0.5729650)
+(0.5600000,0.6223269) (0.5625000,0.6705252) (0.5650000,0.7170333) (0.5675000,0.7613468)
+(0.5700000,0.8029902) (0.5725000,0.8415224) (0.5750000,0.8765419) (0.5775000,0.9076918)
+(0.5800000,0.9346642) (0.5825000,0.9572034) (0.5850000,0.9751095) (0.5875000,0.9882401)
+(0.5900000,0.9965128) (0.5925000,0.9999049) (0.5950000,0.9984547) (0.5975000,0.9922600)
+(0.6000000,0.9814771) (0.6025000,0.9663187) (0.6050000,0.9470509) (0.6075000,0.9239900)
+(0.6100000,0.8974980) (0.6125000,0.8679781) (0.6150000,0.8358697) (0.6175000,0.8016424)
+(0.6200000,0.7657901) (0.6225000,0.7288245) (0.6250000,0.6912690) (0.6275000,0.6536512)
+(0.6300000,0.6164968) (0.6325000,0.5803226) (0.6350000,0.5456298) (0.6375000,0.5128974)
+(0.6400000,0.4825766) (0.6425000,0.4550842) (0.6450000,0.4307978) (0.6475000,0.4100509)
+(0.6500000,0.3931281) (0.6525000,0.3802619) (0.6550000,0.3716293) (0.6575000,0.3673499)
+(0.6600000,0.3674837) (0.6625000,0.3720308) (0.6650000,0.3809311) (0.6675000,0.3940651)
+(0.6700000,0.4112551) (0.6725000,0.4322677) (0.6750000,0.4568169) (0.6775000,0.4845671)
+(0.6800000,0.5151382) (0.6825000,0.5481096) (0.6850000,0.5830262) (0.6875000,0.6194042)
+(0.6900000,0.6567371) (0.6925000,0.6945021) (0.6950000,0.7321674) (0.6975000,0.7691988)
+(0.7000000,0.8050666) (0.7025000,0.8392527) (0.7050000,0.8712571) (0.7075000,0.9006051)
+(0.7100000,0.9268529) (0.7125000,0.9495939) (0.7150000,0.9684643) (0.7175000,0.9831477)
+(0.7200000,0.9933796) (0.7225000,0.9989512) (0.7250000,0.9997121) (0.7275000,0.9955731)
+(0.7300000,0.9865071) (0.7325000,0.9725504) (0.7350000,0.9538021) (0.7375000,0.9304234)
+(0.7400000,0.9026361) (0.7425000,0.8707197) (0.7450000,0.8350087) (0.7475000,0.7958881)
+(0.7500000,0.7537894) (0.7525000,0.7091848) (0.7550000,0.6625820) (0.7575000,0.6145175)
+(0.7600000,0.5655502) (0.7625000,0.5162547) (0.7650000,0.4672136) (0.7675000,0.4190107)
+(0.7700000,0.3722234) (0.7725000,0.3274153) (0.7750000,0.2851293) (0.7775000,0.2458807)
+(0.7800000,0.2101502) (0.7825000,0.1783782) (0.7850000,0.1509586) (0.7875000,0.1282340)
+(0.7900000,0.1104912) (0.7925000,0.0979569) (0.7950000,0.0907952) (0.7975000,0.0891049)
+(0.8000000,0.0929180) (0.8025000,0.1021991) (0.8050000,0.1168457) (0.8075000,0.1366890)
+(0.8100000,0.1614960) (0.8125000,0.1909719) (0.8150000,0.2247637) (0.8175000,0.2624646)
+(0.8200000,0.3036187) (0.8225000,0.3477264) (0.8250000,0.3942510) (0.8275000,0.4426248)
+(0.8300000,0.4922565) (0.8325000,0.5425383) (0.8350000,0.5928536) (0.8375000,0.6425850)
+(0.8400000,0.6911212) (0.8425000,0.7378658) (0.8450000,0.7822441) (0.8475000,0.8237106)
+(0.8500000,0.8617560) (0.8525000,0.8959137) (0.8550000,0.9257657) (0.8575000,0.9509482)
+(0.8600000,0.9711561) (0.8625000,0.9861470) (0.8650000,0.9957447) (0.8675000,0.9998411)
+(0.8700000,0.9983984) (0.8725000,0.9914488) (0.8750000,0.9790953) (0.8775000,0.9615095)
+(0.8800000,0.9389303) (0.8825000,0.9116607) (0.8850000,0.8800641) (0.8875000,0.8445597)
+(0.8900000,0.8056173) (0.8925000,0.7637515) (0.8950000,0.7195148) (0.8975000,0.6734911)
+(0.9000000,0.6262878) (0.9025000,0.5785282) (0.9050000,0.5308436) (0.9075000,0.4838648)
+(0.9100000,0.4382144) (0.9125000,0.3944981) (0.9150000,0.3532975) (0.9175000,0.3151618)
+(0.9200000,0.2806009) (0.9225000,0.2500787) (0.9250000,0.2240066) (0.9275000,0.2027382)
+(0.9300000,0.1865645) (0.9325000,0.1757095) (0.9350000,0.1703275) (0.9375000,0.1705005)
+(0.9400000,0.1762369) (0.9425000,0.1874710) (0.9450000,0.2040639) (0.9475000,0.2258045)
+(0.9500000,0.2524122) (0.9525000,0.2835402) (0.9550000,0.3187799) (0.9575000,0.3576657)
+(0.9600000,0.3996811) (0.9625000,0.4442649) (0.9650000,0.4908188) (0.9675000,0.5387146)
+(0.9700000,0.5873026) (0.9725000,0.6359200) (0.9750000,0.6838997) (0.9775000,0.7305786)
+(0.9800000,0.7753068) (0.9825000,0.8174563) (0.9850000,0.8564292) (0.9875000,0.8916656)
+(0.9900000,0.9226519) (0.9925000,0.9489273) (0.9950000,0.9700905) (0.9975000,0.9858054)
+(1.0000000,0.9958060) (1.0025000,0.9999003) (1.0050000,0.9979739) (1.0075000,0.9899912)
+(1.0100000,0.9759975) (1.0125000,0.9561182) (1.0150000,0.9305582) (1.0175000,0.8996000)
+(1.0200000,0.8636001) (1.0225000,0.8229854) (1.0250000,0.7782479) (1.0275000,0.7299388)
+(1.0300000,0.6786618) (1.0325000,0.6250658) (1.0350000,0.5698363) (1.0375000,0.5136870)
+(1.0400000,0.4573509) (1.0425000,0.4015701) (1.0450000,0.3470870) (1.0475000,0.2946340)
+(1.0500000,0.2449239) (1.0525000,0.1986403) (1.0550000,0.1564287) (1.0575000,0.1188873)
+(1.0600000,0.0865588) (1.0625000,0.0599230) (1.0650000,0.0393896) (1.0675000,0.0252924)
+(1.0700000,0.0178844) (1.0725000,0.0173333) (1.0750000,0.0237190) (1.0775000,0.0370315)
+(1.0800000,0.0571704) (1.0825000,0.0839455) (1.0850000,0.1170783) (1.0875000,0.1562052)
+(1.0900000,0.2008816) (1.0925000,0.2505870) (1.0950000,0.3047314) (1.0975000,0.3626628)
+(1.1000000,0.4236751) (1.1025000,0.4870177) (1.1050000,0.5519047) (1.1075000,0.6175259)
+(1.1100000,0.6830575) (1.1125000,0.7476731) (1.1150000,0.8105555) (1.1175000,0.8709082)
+(1.1200000,0.9279666) (1.1225000,0.9810093) (1.1234514,1.0000000)
+};
+\draw[rust,thick] plot coordinates {
+(1.1234514,1.0000000) (1.1250000,1.0293693) (1.1275000,1.0724435) (1.1300000,1.1097030)
+(1.1325000,1.1407017) (1.1350000,1.1650841) (1.1375000,1.1825924) (1.1400000,1.1930719)
+(1.1425000,1.1964757) (1.1450000,1.1928678) (1.1475000,1.1824249) (1.1500000,1.1654366)
+(1.1525000,1.1423048) (1.1550000,1.1135406) (1.1575000,1.0797604) (1.1600000,1.0416810)
+(1.1625000,1.0001121) (1.1650000,0.9559488) (1.1675000,0.9101615) (1.1700000,0.8637863)
+(1.1725000,0.8179126) (1.1750000,0.7736711) (1.1775000,0.7322205) (1.1800000,0.6947333)
+(1.1825000,0.6623820) (1.1850000,0.6363239) (1.1875000,0.6176865) (1.1900000,0.6075529)
+(1.1925000,0.6069470) (1.1950000,0.6168195) (1.1975000,0.6380345) (1.2000000,0.6713563)
+};
+\end{tikzpicture}
+\end{center}
+The apparent contacts with the dashed line on the left of $L$ explain
+why a drawing or even a fine sampling of this curve would be insufficient.
+The strict inequality at each peak is established by the polynomial
+bounds above.
+
+For clarity, we describe how the 2 tables were found. At fixed $S$ we
+allowed arbitrary positive measures, minimizing the total mass subject
+to $G\succeq I$. A mass at most one suffices, since normalization can
+only increase the information matrix in that case. Conversely every
+feasible probability measure has mass one.
+
+Starting on a mesh, we added maxima of the function $H_V$ to the list
+of areas. To refine the numerical candidates we used the following
+observation. If $H_V\le1$ and $G\succeq I$, then
+\[
+ T_V\le {\rm Tr}(V^tGV)=\int H_V\,d\nu\le\nu([0,S]).
+\]
+For equality, a discrete measure of masses $q_j>0$ at $s_j$ must satisfy
+\[
+ \left(\sum_j q_j a(s_j)a(s_j)^t-I\right)V=0,\qquad
+ H_V(s_j)=1,\qquad H_V'(s_j)=0\quad(0<s_j<S),
+\]
+where the value condition holds at the endpoints as well. We refined
+the nodes, masses and columns of $V$ jointly with these equations and
+varied $S$ until the computed mass crossed one. The proof uses the
+rounded tables on opposite sides of this crossing and is independent
+of convergence of the search.
+
+The number 195 counts distinct areas. The weights range from about
+$9.68\times10^{-6}$ to $0.0317$. Implementing them by a limited number
+of repetitions changes the data norm and requires a new check of the
+smallest eigenvalue. Moreover, the ideal law for $w_i$ would need to
+remain valid up to the longest pulse. The width $10^{-9}$ of the
+enclosure refers to the mathematical design problem.
+
+
+We now minimize the number of distinct areas. For $S\ge S_*$ let
+$m(S)$ be the least support size of a design on $[0,S]$ with inverse
+norm at most 27. It is finite by Theorem 8.2 and can only decrease
+when $S$ increases. We use the abbreviations
+\[
+ U=37.123451433,\qquad P=37.123451454,\qquad Q=37.123451455 .
+\]
+These numbers are close enough for a change in the last decimal place
+to matter.
+
+\begin{thm}
+The minimum number of areas satisfies
+\[
+ m(S)=195\quad (U\le S\le P),\qquad m(Q)=194.
+\]
+The least endpoint $S_{194}$ admitting a design with at most $194$
+areas and inverse norm at most $27$ satisfies $P<S_{194}<Q$.
+\end{thm}
+\begin{proof}
+Theorem 8.3 provides the 195 areas at $U$. For $Q$ we use the 194
+areas of \texttt{fewer.csv}, with the same scaling as in
+\texttt{design.csv}. The test of Theorem 8.3 with the same margin
+$10^{-11}$ gives 78 positive pivots again. Thus both designs have
+inverse norm strictly less than 27.
+
+For the converse, Harman and Rosa \cite{HR} give conditions for
+excluding points from the support of an $E$-optimal design. Here we
+need to force the support of every feasible design to meet certain sets.
+Suppose $X\subset[0,S]$ is a Borel set. If we find a matrix $V$ such
+that
+\[
+ H_V(s)<T_V\qquad (s\in[0,S]-X),
+\]
+then every feasible design gives positive mass to $X$. Indeed, otherwise
+integration contradicts $\mathrm{Tr}(V^tG V)\ge T_V$. We use different
+matrices for different sets.
+
+\smallskip
+\noindent\textit{The separated areas.}
+We take 193 disjoint closed intervals $C_j$ in $[0,Q]$, of length
+at most $0.012$. For 192 of them the inequality holds off
+$C_j$ on $[0,Q]$. For the interval centered near $24.79835$ we prove
+it off $C_j$ on $[0,P]$. This accounts for at least 192 areas at $Q$
+and 193 at $P$.
+
+\smallskip
+\noindent\textit{The close pair.}
+There are 2 more areas to account for, near $30.2653$ and $30.2803$.
+The interval
+\[
+ J=[30.245286150,30.300318974]
+\]
+is disjoint from all $C_j$. Divide $J$ into 46 consecutive closed
+intervals $X_k$ with adjacent endpoints in common. For each $k$ a
+matrix satisfies the strict inequality on
+\[
+ ([0,Q]-J)\cup X_k .
+\]
+If the support contained at most one point of $J$, we could choose
+$X_k$ containing that point, or any $X_k$ if there were none. The
+whole design would be supported on the displayed set, a contradiction.
+This proves the required lower bounds of $192+2$ and $193+2$.
+
+\smallskip
+\noindent\textit{Verification.}
+Each of the 239 rows of \texttt{areas.csv} starts with the endpoints
+of 2 intervals to omit, in units of $10^{-9}$. A zero length interval
+is ignored. The remaining 546 integers give the entries of $10^{15}V$
+row by row. For a separated area we omit $C_j$, and in the exceptional
+case also $[P,Q]$. For the close pair we omit the 2 pieces of $J$ on
+either side of $X_k$. The program \texttt{areas.py} checks the
+disjointness and covering assertions, including the positive lengths
+of all $X_k$, and $0<T_V<2$ for each matrix.
+
+We give the error estimates since the margins are small. Use 594
+intervals of radius $1/32$ as in Theorem 8.3, now ending at $Q$, and
+the same Taylor polynomials of degree 22 for $H_V$. The trigonometric
+calculation now uses mesh $2^{-130}$. Starting with
+$e_0=11/41!+2^{-131}$ and iterating $e_{j+1}=30e_j+2^{-131}$ gives
+$e=e_{10}<2.3\cdot10^{-25}$. At a center $s_0$ form the Taylor
+coefficients of $w_iw_j$ in $32(s-s_0)$ and round each to mesh $1/M$,
+where $M=2^{90}$. Before this rounding the sum of their absolute values
+is at most $(1+e)^2\exp(22/32)<2$. Rounding changes the coefficient
+vector by at most $23/(2M)$ in the sum norm. Hence multiplying 2 such
+polynomials and truncating gives an additional error at most $69/M$
+in this norm.
+
+With the derivative and Taylor estimates of Theorem 8.3 the total error
+is bounded by
+\[
+ 120000\left(\frac{(44/32)^{23}}{23!}+80e+\frac{69}{M}\right)
+ <8\cdot10^{-15}.
+\]
+We test the difference between $T_V-10^{-13}$ and the computed
+polynomial by Bernstein subdivision. A subinterval passes if all
+coefficients are positive or if the whole subinterval lies in one
+omitted interval. The computation finishes at maximum depth 30.
+All endpoints are tracked exactly in units of $2^{-44}10^{-9}$.
+The uniform margin gives the strict inequalities also at the boundary
+points of the tested sets, by continuity. In particular it covers
+$P$ for the exceptional row and both ends of each $X_k$.
+
+Finally the set of endpoints admitting at most $k$ areas is closed.
+For a convergent sequence of endpoints, pad the designs to $k$ points
+with zero weights and pass to a subsequence on which all weights and
+positions converge. The limiting information matrix still satisfies
+the inequality. Thus $S_{194}$ exists and exceeds $P$. The strict
+margin at $Q$ allows a small contraction, proving $S_{194}<Q$.
+Monotonicity finishes the proof.
+\end{proof}
+
+The 194 areas were found by deleting the lightest point of the earlier
+design, then solving the stationarity equations again at the new
+endpoint. Deleting the point without readjusting the others need not
+work. To construct the exclusion matrices we perturbed the 7 columns
+of the dual solution, allowing the bound to fail in the omitted
+intervals. Near a maximum we used the linearization
+\[
+ D(T_V-H_V(s))[W]=2\,{\rm Tr}\big(W^t(I-a(s)a(s)^t)V\big)
+\]
+to adjust the gaps at several peaks at once. These numerical choices
+play no role in the verification of the tables.
+
+The closedness argument shows that $m$ is a right-continuous step
+function. At the left endpoint we know $m(S_*)\ge195$. We have not
+established equality or uniqueness there. At the other end the rank
+bound becomes exact.
+
+\begin{thm}
+For every sufficiently large $S$ we have $m(S)=78$. In fact $78$
+distinct areas with equal weights suffice for inverse norm less than
+$24$ on such an interval.
+\end{thm}
+\begin{proof}
+At least 78 areas are necessary by rank. Let us temporarily prescribe
+the 11 moving coordinates of $w$ freely in the cube. Append the last
+coordinate $w_{11}=1$ to every distinct permutation in the following
+table.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+First 11 coordinates & Number of points\\
+\midrule
+$(0,\ldots,0)$ & 1\\
+$(0,1,\ldots,1)$ & 11\\
+$(1,1/2,\ldots,1/2)$ & 11\\
+$(0,0,2/3,\ldots,2/3)$ & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $D$ have the 78 rows $(36w_iw_j)_{i\le j}$ so obtained. The
+entries are integers. The matrix
+\[
+ 24^2D^tD-78\cdot36^2 I
+\]
+has 78 positive leading principal minors by the same integer elimination,
+implemented in \texttt{verify.py}. Thus the desired bound is strict on
+the cube. By the density in Section 7 each point can be approximated
+arbitrarily closely by a resonant pulse. Choose disjoint neighborhoods
+small enough that positive definiteness persists. One visit to each
+neighborhood gives 78 distinct areas, and their maximum is finite.
+\end{proof}
+
+This argument gives no practical upper bound on the waiting time.
+We know some values near $U$ and the eventual value, leaving
+the following problem.
+
+\begin{question}
+How does $m(S)$ depend on $S$ for $S\ge S_*$? In particular, what is
+the first endpoint at which $78$ areas suffice for inverse norm at most
+$27$?
+\end{question}
+
+Two numerical comparisons help interpret the pulse bounds.
+For $n$ independent unbiased readings of the quadratic form, each of
+variance $\sigma^2$, suppose the fractions allocated to the settings
+are exactly their design weights. With $M=\int ff^t\,d\nu$, the
+covariance of the least squares estimate is $\sigma^2M^{-1}/n$.
+The root mean square error per coefficient is therefore
+\[
+ \frac{\sigma}{\sqrt n}\left(\frac{{\rm Tr}(M^{-1})}{78}\right)^{1/2}.
+\]
+For the 195 areas at $U$ and the 384 uniform areas of Section 7,
+the traces are about 17233 and 10360, respectively. Under these
+assumptions the shorter design has about 1.29 times the error per
+coefficient. The inverse norm controls the worst direction.
+
+Also, at $\Omega/(2\pi)=1$ MHz the pulse of area $U$ lasts about
+$5.91\,\mu{\rm s}$. A relative error $\varepsilon$ in $\Omega$ can
+change the largest phase by $11U|\varepsilon|\simeq408|\varepsilon|$.
+For the bias field of Section 4, consider just the first order Zeeman
+detuning with the carrier fixed at $m=0$. In the rectangular pulse
+formula of Proposition 7.4 use $\rho_i=(0.006086\,i)^2$ for $i<11$
+and leave $w_{11}=1$. With the same settings and weights as before,
+the numerical inverse norms at $0.1$ G become $27.09$ for the 195
+areas and $26.03$ for the 340 equally spaced areas. Even a small
+detuning can therefore cost the guarantee of 27. These numbers
+illustrate the idealized model and require experimental calibration.
+
+\section{Phase measurements}
+
+There is another way squares can enter the problem. A tensor light shift
+in a linearly polarized geometry can have a term proportional to $m^2$,
+see Li, Wyart, Dulieu and Lepers \cite{Li} and Yip \cite{Yip}. Suppose
+that an interference experiment can convert such a phase to a population
+and that one output can be selected. We first consider the ideal law
+\[
+ y_i(\theta)=\frac{1+\cos(i^2\theta)}2,\qquad 0\le\theta\le\pi .
+\]
+This requires a reference arm and calibrated relative phase. A shift
+of the energy levels by itself does not change the populations. In this
+section it is class 0 which is kept with certainty.
+
+\begin{thm}
+The curve $Q_W(y(\theta))$ determines every pair weight exactly for the
+integer spins $0\le F\le16$. For every $F\ge17$ it has a nonzero kernel.
+\end{thm}
+\begin{proof}
+Put $c_i=\cos(i^2\theta)$. Since $c_0=y_0=1$, there is again an
+invertible change of variables on the quadratic forms. We have
+\[
+ 2c_i c_j=\cos((j^2-i^2)\theta)+\cos((j^2+i^2)\theta).
+\]
+Make a graph with one edge for each $i\le j$, joining the vertices
+$j^2-i^2$ and $j^2+i^2$. A loop has 2 ends at its vertex. The columns
+of the unsigned incidence matrix are precisely the cosine coefficients
+in this formula. At a vertex of degree one the coefficient of the
+unique incident edge must vanish in every dependence.
+
+Here is the finite elimination for $F=16$. Start with all 153 edges.
+In each round count each endpoint among all remaining ends. Delete
+simultaneously every edge having an endpoint of count one. The counts
+are given below and can be verified by listing the pairs $0\le i\le j\le16$
+as in \texttt{checks.py}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Round&1&2&3&4\\
+\midrule
+Deleted&105&21&8&2\\
+Remaining&48&27&19&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 17 loops, one at each square, survive by definition. Thus only loops
+remain, and they are independent. Every smaller system is a subset.
+
+For $F=17$ we have the identity
+\[
+ c_5^2+c_{11}c_{13}+c_{12}^2=c_0^2+c_1 c_7+c_1 c_{17}.
+\]
+Indeed both sides give the multiset $0,0,48,50,288,290$ of frequencies
+after multiplication by 2. The same relation works for every larger spin.
+\end{proof}
+
+For $F=11$ the largest frequency is 242. The 243 midpoints
+$\theta_k=(k+1/2)\pi/243$, $0\le k<243$, suffice. In fact the discrete
+inner products of the columns on this grid agree with the continuous
+ones for normalized Lebesgue measure on $[0,\pi]$. This follows by
+summing the cosines of frequencies 1 through 484 on the grid, each
+giving zero. The numerical inverse norm in the conventions of Section 7
+is about $48.72$. The threshold 16 belongs specifically to the phase
+$i^2\theta$. The resonant pulse of Section 7 has a different frequency
+list.
+
+All controls so far treat $m$ and $-m$ alike. Even exact knowledge of the
+78 coefficients allows a transfer of weight between distinct pairs
+which have the same unordered absolute values. We end with a way of
+removing this symmetry using a linear phase in addition to the quadratic
+one.
+
+Write $m=-11,\ldots,11$ and give these signed labels their natural order.
+We now have 23 one-body terms and 276 unordered pair terms. In the rest
+of the section $A_m,W_{mn}$ refer to these finer classes. Use the raw
+rate
+\[
+ R(x)=\sum_m A_m x_m+\sum_{m\le n}W_{mn}x_mx_n.
+\]
+Grouping the coefficients by absolute value recovers the earlier
+table. For instance, for $i>0$ the total weight of the class pair
+$(i,i)$ is
+\[
+  W_{-i,-i}+W_{-i,i}+W_{ii}.
+\]
+The mixed pair occurs only once. If $x_{-i}=x_i$, the three terms
+all multiply the same monomial $x_i^2$, so only their sum can be
+recovered.
+
+We can take all the signed labels as representatives of the field
+$\mathbb F_{23}$. The usual parabola in the plane over a finite field
+of odd characteristic is a Sidon set, see Cilleruelo \cite{Cill}.
+Thus its unordered sums are unique. Real cosines introduce both signs
+of every frequency, and the linear terms can also contribute at the
+same frequencies as the products. We need to resolve both issues.
+
+\begin{thm}
+For $0\le j,k<23$ use the retention probabilities
+\[
+ x_m(j,k)=\frac12\left(1+\cos\left(\frac{\pi}{4}
+       +\frac{2\pi}{23}\big(jm+k(m^2+1)\big)\right)\right).
+\]
+The $529$ values of $R$ determine all $23$ one-body terms and all $276$
+signed pair weights. Even the nonconstant Fourier coefficients of these
+readings suffice.
+\end{thm}
+\begin{proof}
+Work over $\mathbb F_{23}$ in the frequency indices only. Put
+$v_m=(m,m^2+1)$ and write $\chi_v(j,k)=\exp(2\pi\mathrm i\langle
+v,(j,k)\rangle/23)$. We have
+\[
+ x_m=\frac12+\frac14\left(e^{\mathrm i\pi/4}\chi_{v_m}
+                         +e^{-\mathrm i\pi/4}\chi_{-v_m}\right).
+\]
+All $\pm v_m$ are distinct, since $-1$ is a nonsquare. The sums
+$v_m+v_n$ determine the unordered pair, since $m+n$ and $m^2+n^2$
+determine $mn$. The differences $v_m-v_n$ for $m\ne n$ determine the
+ordered pair, since division of the second coordinate by the first
+gives $m+n$.
+
+Let $X_r$ be the weight of the pair with sum $r$, or zero if there
+is none. For $r\ne0$ let $P_r$ be the weight of the pair with oriented
+difference $r$, again zero if absent. Thus $P_r=P_{-r}$. Put
+$B_m=(4A_m+2d_m(W))/\sqrt2$, counting a loop twice as before. Expanding
+the products gives, for $r\ne0$,
+\[
+ 16\widehat R(r)=P_r+\mathrm i(X_r-X_{-r})+
+ \begin{cases}
+ (1+\sigma\mathrm i)B_a & r=\sigma v_a,\quad \sigma=\pm1,\\
+ 0&\text{otherwise},
+ \end{cases}
+\]
+where the Fourier coefficient is the average against $\overline{\chi_r}$.
+The phase $\pi/4$ makes the sum contributions purely imaginary and the
+difference contributions real.
+
+Suppose all these coefficients vanish. Away from the single frequencies
+$\pm v_a$ we have $P_r=0$ and $X_r=X_{-r}$. At $v_a$, subtracting the
+2 real equations gives $P_{v_a}=X_{v_a}-X_{-v_a}$. In particular the
+only possible nonzero off-diagonal weights are at the pairs
+\[
+ e_a=\left\{a+\frac1{2a},\frac1{2a}\right\},\qquad a\ne0,
+\]
+obtained by solving $v_m-v_n=v_a$. Call $a$ active if this weight is
+nonzero. For every active $a$ some nonzero pair must have sum $\pm v_a$.
+
+A diagonal sum $2v_m=\pm v_a$ requires $a^2=2$ or $-2$, respectively,
+by substituting $2m=\pm a$. Only 2 is a square modulo 23. The other
+possible source is an active $b$, whose pair $e_b$ has sum
+\[
+ s_b=\left(b+\frac1b,\ b^2+3+\frac1{2b^2}\right).
+\]
+It cannot equal $v_a$, by comparing the second coordinate with one plus
+the square of the first. Equality to $-v_a$ requires
+$4b^4+12b^2+3=0$. The 2 roots in $b^2$ are $4,16$, giving $a^2=12,8$
+respectively. Thus every active label has square in $\{2,8,12\}$.
+In particular no label of square $4,16$ is active. This excludes the
+second source altogether, and only $a=\pm5$ remain possible.
+
+Finally $s_{\pm5}=(\mp4,11)$ are away from the single frequencies.
+The opposite sum would have to be $(\pm4,12)$. The only diagonal
+candidate is $2v_{\pm2}=(\pm4,10)$, and the other possible active pair
+has second coordinate 11. Thus $X_{s_a}=X_{-s_a}$ excludes both
+remaining labels.
+
+All off-diagonal weights now vanish. The real parts force all $B_a=0$,
+and $X_r=X_{-r}$ everywhere off zero. Two diagonal sums cannot be
+opposite, since no $v_m=-v_n$. Thus the diagonal vanishes too, and
+finally so does $A$.
+\end{proof}
+
+The calculation in \texttt{signed.py} checks the rank directly. After
+the indicated change to $B_m$, the real and imaginary parts have integer
+coefficients. The 528 real rows from the nonconstant frequencies have
+rank 299 over the rationals. For the original 529 readings the numerical
+inverse norm is about $42.09$ for all coefficients, and $26.88$ for
+the pair weights after orthogonal projection away from the linear
+columns. These values concern errors in the raw initial rates.
+
+Let us return to the much simpler experiment that could precede any
+of these spin measurements. In the dipole trap of Yip \cite[Table 3.2]{Yip},
+the 3 rows of fitted rates in Section 1 concern data taken at different
+powers. Our proposed comparison keeps the power fixed.
+
+\begin{question}
+In the optical dipole trap of Yip \cite[Chapter 3]{Yip}, is the initial
+fractional loss rate an increasing affine function of the retained
+fraction, within the uncertainties of preparation and readout?
+\end{question}
+
+There is an experimental precedent for varying the population while
+holding other conditions fixed. Gregory et al.\ \cite[Fig.~1]{Gregory}
+measured the dependence of the initial loss rate on density in a gas
+of RbCs molecules by varying their number at fixed temperature and trap
+frequencies. Jorapur et al.\ \cite[Fig.~4]{Jor} compared the decay of
+SrF samples at different initial densities, keeping temperature and
+trap depth fixed. Here we need independent thinning of the same initial
+ensemble. The resonant pulse of Section 7 would be unsuitable for
+uniform thinning, since it leaves the stretched states untouched.
+
+First interleave full and quarter clouds, with independent repetitions
+at zero and at a common delay $t$. Monitor spin composition, temperature,
+cloud widths and readout linearity. Let $\Delta$ be the observed value
+of $d_t(1)-d_t(1/4)$. If both readings have absolute errors at most
+$\eta$, Theorem 3.4 gives
+\[
+ B\ge\max\{0,\Delta-2\eta,4(-\Delta-2\eta)\}.
+\]
+Thus $|\Delta|>2\eta$ suffices for detection at any delay under the
+fixed clock model. A null result at a long delay can be inconclusive
+even with exact counts.
+
+For an illustration, suppose the unthinned initial signal is one in
+the units of the 2 W fit and that the same quadratic equation holds
+with initial value $u$ after thinning. By Section 2 this would give
+\[
+ S(u,t)=\frac{e^{-8.42t}}{1+u(55.7/8.42)(1-e^{-8.42t})}
+\]
+with $t$ in seconds. The curves below are predictions under this
+normalization. In the independent loss model giving exactly the same
+full curve in Section 2, all 3 curves coincide.
+\begin{center}
+\begin{tikzpicture}[x=.169cm,y=3.45cm,font=\small]
+\foreach \y in {0,.25,.5,.75,1}{
+ \draw[black!14] (0,\y)--(60,\y);
+ \node[left] at (0,\y) {$\y$};}
+\foreach \x in {0,10,20,30,40,50,60}{\node[below] at (\x,0) {$\x$};}
+\node[below right] at (62,0) {$t$ (ms)};
+\node[above right] at (0,1) {$S(u,t)$};
+\foreach \u/\colour/\name/\yy in {1/rust/1/.166,.5/black!68/{1/2}/.261,.25/sea/{1/4}/.364}{
+ \draw[thick,\colour] plot[domain=0:60,samples=91,variable=\z]
+  (\z,{exp(-.00842*\z)/(1+\u*55.7/8.42*(1-exp(-.00842*\z)))});
+ \node[right,\colour] at (60.4,\yy) {$u=\name$};}
+\draw[black!50,densely dotted] (20,0)--(20,.673);
+\fill[rust] (20,.417) circle (1.9pt);
+\fill[sea] (20,.673) circle (1.9pt);
+\end{tikzpicture}
+\end{center}
+At 20 ms the full and quarter values would be $0.417$ and $0.673$.
+Such a separation, if observed, would tolerate an absolute error
+below $0.127$ on each normalized count. Neither the normalization used here nor
+a uniform bound on the individual removal rates follows from the
+fitted coefficients alone.
+
+Next include the half cloud and take several short delays. For
+$0<\Lambda t<4/7$ and simultaneous errors at most $\eta$ on the 3
+values of $d_t$, Theorem 3.6 gives
+\[
+ B\ge R_t^{\rm obs}-20\eta,\qquad C_t^{\rm obs}\le6\eta.
+\]
+A violation of the second inequality calls for checking the preparation
+and the dynamics. The shorter measurements can also be used to estimate
+the initial slopes and test the affine law. The empirical question
+remains open. Conversion to microscopic collision coefficients still
+requires the calibration and spatial information of Section 1.
+
+\medskip
+\noindent\textit{Computations.} The program \texttt{finite\_time.py} checks
+the coefficients and the example of Section 3. The programs \texttt{checks.py},
+\texttt{pulse.py} and \texttt{signed.py} perform the finite calculations
+in Sections 5--7 and 9. The bounds of Section 8 are verified by
+\texttt{verify.py} and \texttt{areas.py} with the 4 tables supplied.
+These checks use the Python standard library. The optional program
+\texttt{comparisons.py} uses NumPy for the numerical illustrations.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{2.5pt}\setlength{\parsep}{0pt}\setlength{\parskip}{1pt}
+
+\bibitem{Bes}
+A.S. Besicovitch, On the linear independence of fractional powers of
+integers, \textit{J. London Math. Soc.} \textbf{15} (1940), 3--6.
+
+\bibitem{Cill}
+J. Cilleruelo, Combinatorial problems in finite fields and Sidon sets,
+\textit{Combinatorica} \textbf{32} (2012), 497--511.
+
+\bibitem{Ho}
+Codex 6.3 and Banica 2.2, Hyperfine thresholds in holmium atoms,
+\href{https://doi.org/10.5281/zenodo.25637988}{zenodo:25637988} (2026).
+
+\bibitem{DM}
+H. Dette and V.B. Melas, $E$-optimal designs in Fourier regression
+models on a partial circle, Technical Report, SFB 475, Dortmund (2001).
+
+\bibitem{DMP}
+H. Dette, V.B. Melas and A. Pepelyshev, $D$-optimal designs for
+trigonometric regression models on a partial circle,
+\textit{Ann. Inst. Statist. Math.} \textbf{54} (2002), 945--959.
+
+\bibitem{Fuhr}
+A. Fuhrmanek, R. Bourgain, Y.R.P. Sortais and A. Browaeys,
+Study of light-assisted collisions between a few cold atoms in a
+microscopic dipole trap, \textit{Phys. Rev. A} \textbf{85} (2012), 062708.
+
+\bibitem{Gau}
+W. Gautschi, Orthogonal Polynomials: Computation and Approximation,
+Oxford University Press (2004).
+
+\bibitem{Gregory}
+P.D. Gregory, M.D. Frye, J.A. Blackmore, E.M. Bridge, R. Sawant,
+J.M. Hutson and S.L. Cornish, Sticky collisions of ultracold RbCs
+molecules, \textit{Nature Commun.} \textbf{10} (2019), 3104.
+
+\bibitem{HR}
+R. Harman and S. Rosa, Removal of the points that do not support an
+$E$-optimal experimental design, \textit{Statist. Probab. Lett.}
+\textbf{147} (2019), 83--89.
+
+\bibitem{Hem}
+B. Hemmerling, G.K. Drayna, E. Chae, A. Ravi and J.M. Doyle,
+Buffer gas loaded magneto-optical traps for Yb, Tm, Er and Ho,
+\textit{New J. Phys.} \textbf{16} (2014), 063070.
+
+\bibitem{Jor}
+V. Jorapur, T.K. Langin, Q. Wang, G. Zheng and D. DeMille,
+High density loading and collisional loss of laser-cooled molecules
+in an optical trap, \textit{Phys. Rev. Lett.} \textbf{132} (2024), 163403.
+
+\bibitem{KP}
+I. K\'atai and B.M. Phong, The functional equation $f(A+B)=g(A)+h(B)$,
+\textit{Ann. Univ. Sci. Budapest. Sect. Comput.} \textbf{43} (2014), 287--301.
+
+\bibitem{KL}
+S.V. Konyagin and V.F. Lev, Combinatorics and linear algebra of
+Freiman's isomorphism, \textit{Mathematika} \textbf{47} (2000), 39--51.
+
+\bibitem{Korec}
+I. Korec, Additive conditions on sums of squares,
+\textit{Ann. Math. Sil.} \textbf{12} (1998), 35--51.
+
+\bibitem{Li}
+H. Li, J.-F. Wyart, O. Dulieu and M. Lepers, Anisotropic optical trapping
+as a manifestation of the complex electronic structure of ultracold
+lanthanide atoms: The example of holmium, \textit{Phys. Rev. A}
+\textbf{95} (2017), 062508.
+
+\bibitem{Thesis}
+J. Miao, Laser cooling and magneto-optical trapping of holmium atoms,
+PhD thesis, University of Wisconsin--Madison (2013).
+
+\bibitem{Miao}
+J. Miao, J. Hostetter, G. Stratis and M. Saffman, Magneto-optical trapping
+of holmium atoms, \textit{Phys. Rev. A} \textbf{89} (2014), 041401(R).
+
+\bibitem{Newman}
+B.K. Newman, N. Brahms, Y.S. Au, C. Johnson, C.B. Connolly, J.M. Doyle,
+D. Kleppner and T.J. Greytak, Magnetic relaxation in dysprosium-dysprosium
+collisions, \textit{Phys. Rev. A} \textbf{83} (2011), 012713.
+
+\bibitem{PS}
+M.D. Penrose and A. Sudbury, Exact and approximate results for deposition
+and annihilation processes on graphs, \textit{Ann. Appl. Probab.}
+\textbf{15} (2005), 853--889.
+
+\bibitem{Phong}
+B.M. Phong, On sets characterizing the identity function,
+\textit{Ann. Univ. Sci. Budapest. Sect. Comput.} \textbf{24} (2004), 295--306.
+
+\bibitem{Puk}
+F. Pukelsheim, Optimal Design of Experiments, SIAM (2006).
+
+\bibitem{SSV}
+R.L. Schilling, R. Song and Z. Vondra\v cek, Bernstein Functions:
+Theory and Applications, 2nd edition, De Gruyter (2012).
+
+\bibitem{Seroka}
+E.M. Seroka, A. Vald\'es Curiel, D. Trypogeorgos, N. Lundblad and
+I.B. Spielman, Repeated measurements with minimally destructive
+partial-transfer absorption imaging, \textit{Opt. Express}
+\textbf{27} (2019), 36611--36624.
+
+\bibitem{Sort}
+Y.R.P. Sortais, A. Fuhrmanek, R. Bourgain and A. Browaeys,
+Sub-Poissonian atom-number fluctuations using light-assisted collisions,
+\textit{Phys. Rev. A} \textbf{85} (2012), 035403.
+
+\bibitem{VMK}
+D.A. Varshalovich, A.N. Moskalev and V.K. Khersonskii, Quantum Theory of
+Angular Momentum, World Scientific (1988).
+
+\bibitem{VIV}
+G.S. Vasilev, S.S. Ivanov and N.V. Vitanov, Degenerate Landau-Zener
+model: Analytical solution, \textit{Phys. Rev. A} \textbf{75} (2007), 013417.
+
+\bibitem{Yip}
+C. Yip, Optical dipole trapping, narrow-line cooling, and single atom
+observation of holmium atoms, PhD thesis, University of Wisconsin--Madison
+(2021).
+
+\bibitem{Zener}
+C. Zener, Non-adiabatic crossing of energy levels,
+\textit{Proc. Roy. Soc. London A} \textbf{137} (1932), 696--702.
+\end{thebibliography}
+\end{document}
